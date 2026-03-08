@@ -48,43 +48,43 @@
   --chart-5: 270 60% 55%;
 }
 
-/* ─── DARK THEME (dark gray) ──────────────────────────────────────────── */
+/* ─── DARK THEME (ChatGPT-style) ──────────────────────────────────────── */
 [data-theme="slate"] {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .06);
+  --button-outline: rgba(255,255,255, .08);
+  --badge-outline: rgba(255,255,255, .04);
   --opaque-button-border-intensity: 8;
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .08);
+  --elevate-1: rgba(255,255,255, .03);
+  --elevate-2: rgba(255,255,255, .06);
 
-  --background: 222 14% 22%;
-  --foreground: 210 20% 95%;
-  --border: 220 10% 33%;
-  --card: 222 13% 27%;
-  --card-foreground: 210 20% 95%;
-  --card-border: 220 10% 33%;
-  --sidebar: 222 15% 18%;
-  --sidebar-foreground: 210 20% 95%;
-  --sidebar-border: 220 11% 29%;
-  --sidebar-primary: 210 20% 95%;
-  --sidebar-primary-foreground: 222 14% 22%;
-  --sidebar-accent: 222 12% 30%;
-  --sidebar-accent-foreground: 210 20% 95%;
-  --sidebar-ring: 220 8% 52%;
-  --popover: 222 13% 27%;
-  --popover-foreground: 210 20% 95%;
-  --popover-border: 220 10% 33%;
-  --primary: 210 20% 95%;
-  --primary-foreground: 222 14% 22%;
-  --secondary: 222 12% 30%;
-  --secondary-foreground: 210 20% 95%;
-  --muted: 222 10% 32%;
-  --muted-foreground: 220 10% 68%;
-  --accent: 222 12% 32%;
-  --accent-foreground: 210 20% 95%;
+  --background: 0 0% 13%;
+  --foreground: 0 0% 93%;
+  --border: 0 0% 22%;
+  --card: 0 0% 18%;
+  --card-foreground: 0 0% 93%;
+  --card-border: 0 0% 22%;
+  --sidebar: 0 0% 9%;
+  --sidebar-foreground: 0 0% 93%;
+  --sidebar-border: 0 0% 19%;
+  --sidebar-primary: 0 0% 93%;
+  --sidebar-primary-foreground: 0 0% 13%;
+  --sidebar-accent: 0 0% 20%;
+  --sidebar-accent-foreground: 0 0% 93%;
+  --sidebar-ring: 0 0% 45%;
+  --popover: 0 0% 18%;
+  --popover-foreground: 0 0% 93%;
+  --popover-border: 0 0% 22%;
+  --primary: 0 0% 93%;
+  --primary-foreground: 0 0% 13%;
+  --secondary: 0 0% 20%;
+  --secondary-foreground: 0 0% 93%;
+  --muted: 0 0% 21%;
+  --muted-foreground: 240 5% 58%;
+  --accent: 0 0% 22%;
+  --accent-foreground: 0 0% 93%;
   --destructive: 0 72% 58%;
   --destructive-foreground: 0 0% 100%;
-  --input: 222 10% 34%;
-  --ring: 220 14% 72%;
+  --input: 0 0% 22%;
+  --ring: 0 0% 65%;
 
   --chart-1: 14 81% 62%;
   --chart-2: 226 72% 68%;
