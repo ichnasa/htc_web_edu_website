@@ -30,8 +30,8 @@ function AchievementCard({ achievement, lang }: { achievement: Achievement; lang
         !achievement.earned ? 'opacity-50 grayscale' : 'hover-elevate bg-card'
       }`}
     >
-      <div className="text-4xl mb-2" data-testid={`text-achievement-icon-${achievement.id}`}>
-        {achievement.icon}
+      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-2 ${achievement.earned ? 'bg-primary/15 text-primary' : 'bg-secondary text-muted-foreground'}`} data-testid={`text-achievement-icon-${achievement.id}`}>
+        <achievement.icon className="w-5 h-5" />
       </div>
       <div className="font-bold text-sm leading-tight" data-testid={`text-achievement-title-${achievement.id}`}>
         {t(achievement.title, lang)}

@@ -16,15 +16,6 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] max-w-2xl mx-auto text-center px-4">
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="w-16 h-16 bg-[#e44d26] rounded-2xl flex items-center justify-center shadow-lg mb-7"
-      >
-        <Zap className="w-8 h-8 text-white" fill="currentColor" />
-      </motion.div>
-
       <motion.h1
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
