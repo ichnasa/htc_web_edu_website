@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Zap, ChevronRight, Check, X, Globe, ChevronDown } from 'lucide-react';
+import { Zap, ChevronRight, Check, X, Globe, ChevronDown, Palette } from 'lucide-react';
 import { LESSONS } from '@/data/lessons';
 import { useProgress } from '@/hooks/use-progress';
 import { useI18n, UI, t } from '@/lib/i18n';
+import { useTheme } from '@/lib/theme';
 
 const CATEGORIES = ['HTML', 'CSS', 'JavaScript'] as const;
 
@@ -16,6 +17,7 @@ const categoryColors = {
 export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [location] = useLocation();
   const { lang, setLang } = useI18n();
+  const { theme, setTheme } = useTheme();
   const progressQuery = useProgress();
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
 
@@ -137,6 +139,46 @@ export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
                 className={`px-2.5 py-1 text-xs font-medium transition-colors ${lang === 'id' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
               >
                 ID
+              </button>
+            </div>
+          </div>
+
+          {/* Theme Toggle */}
+          <div className="flex items-center gap-2">
+            <Palette className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+            <span className="text-xs text-muted-foreground">Theme:</span>
+            <div className="flex ml-auto gap-1.5">
+              <button
+                onClick={() => setTheme('beige')}
+                data-testid="button-theme-beige"
+                title="Beige"
+                className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border transition-all ${
+                  theme === 'beige'
+                    ? 'bg-primary text-primary-foreground border-primary'
+                    : 'border-border text-muted-foreground bg-transparent'
+                }`}
+              >
+                <span
+                  className="w-2.5 h-2.5 rounded-full border border-border/50 shrink-0"
+                  style={{ background: '#d4c5aa' }}
+                />
+                Beige
+              </button>
+              <button
+                onClick={() => setTheme('slate')}
+                data-testid="button-theme-slate"
+                title="Slate"
+                className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border transition-all ${
+                  theme === 'slate'
+                    ? 'bg-primary text-primary-foreground border-primary'
+                    : 'border-border text-muted-foreground bg-transparent'
+                }`}
+              >
+                <span
+                  className="w-2.5 h-2.5 rounded-full border border-border/50 shrink-0"
+                  style={{ background: '#b0bac8' }}
+                />
+                Slate
               </button>
             </div>
           </div>

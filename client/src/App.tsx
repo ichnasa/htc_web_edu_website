@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Menu } from "lucide-react";
 import NotFound from "@/pages/not-found";
 import { I18nProvider } from "@/lib/i18n";
+import { ThemeProvider } from "@/lib/theme";
 import Home from "@/pages/Home";
 import LessonPage from "@/pages/LessonPage";
 import { Sidebar } from "@/components/Sidebar";
@@ -52,10 +53,12 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <I18nProvider>
-          <Toaster />
-          <Router />
-        </I18nProvider>
+        <ThemeProvider>
+          <I18nProvider>
+            <Toaster />
+            <Router />
+          </I18nProvider>
+        </ThemeProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
