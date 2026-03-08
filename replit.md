@@ -1,14 +1,21 @@
 # WebDevLearn
 
-A Notion-inspired interactive educational platform for learning HTML, CSS, and JavaScript.
+A professional interactive educational platform for learning HTML, CSS, and JavaScript. Notion-inspired design with bilingual (English/Indonesian) support and gamified progression.
 
 ## Features
 
-- **24 bilingual lessons** (8 HTML, 8 CSS, 8 JavaScript) with full English/Indonesian support
-- **Live CodeMirror editors** with real-time iframe previews per lesson
-- **Quiz blocks** — clicking a quiz answer marks the lesson complete, stored in PostgreSQL
-- **Sidebar navigation** with collapsible categories, progress tracking, and EN/ID language toggle
-- **Anonymous progress tracking** via `userId` stored in `localStorage`; saved to `user_progress` PostgreSQL table
+- **33+ bilingual lessons** organized into modules across HTML, CSS, and JavaScript tracks
+- **Module-based sidebar** with collapsible module groups, progress per module, and auto-expand for active lesson
+- **Redesigned lesson header** — module breadcrumb, lesson X/Y indicator, category progress bar
+- **New block types**: `key-concepts` (checkmark bullet summary), `challenge` (code task with Show Solution), `mistake` callout variant
+- **Live CodeMirror editors** — height toggle, fullscreen, auto-run vs manual-run, font size controls, external JS console via postMessage
+- **Final Project workspace** — multi-tab HTML/CSS/JS editor with live preview, auto-save to localStorage (Ctrl+S), fullscreen
+- **Gacha Final Projects** — one pull per track (HTML/CSS/JS), no reroll, project assignment with visual preview
+- **Achievements/Badges** — 9 badges unlocked by progress, shown on home page
+- **Quiz blocks** — mark lesson complete on correct answer
+- **Two themes** — Beige (warm parchment) and Slate (cool blue-grey), persisted in localStorage
+- **Language toggle** — EN / Indonesian, persisted in localStorage
+- **All progress stored in localStorage** — no database needed for learning progress
 
 ## Architecture
 
@@ -17,35 +24,64 @@ A Notion-inspired interactive educational platform for learning HTML, CSS, and J
 - **Routing:** `wouter`
 - **Data fetching:** `@tanstack/react-query`
 - **UI:** Tailwind CSS + shadcn/ui + framer-motion
-- **Code editor:** `@uiw/react-codemirror` + language extensions
+- **Code editor:** `@uiw/react-codemirror` + language extensions + github-light theme
 
 ### Key Files
 | File | Purpose |
 |------|---------|
-| `client/src/data/lessons.ts` | All 24 lesson definitions with bilingual `BiText` content |
-| `client/src/lib/i18n.ts` | `I18nProvider`, `useI18n()`, `t(BiText, lang)` helper, `UI` constants |
-| `client/src/components/Sidebar.tsx` | Collapsible sidebar with progress bar and EN/ID toggle |
-| `client/src/components/Blocks.tsx` | TextRenderer, HeadingRenderer, CalloutRenderer, QuizRenderer |
-| `client/src/components/LiveEditor.tsx` | CodeMirror editor + iframe preview (HTML/CSS/JS) |
-| `client/src/pages/Home.tsx` | Landing page with hero and category cards |
-| `client/src/pages/LessonPage.tsx` | Renders lesson blocks, quiz, prev/next navigation |
-| `client/src/hooks/use-progress.ts` | `useProgress()` and `useMarkComplete()` hooks |
+| `client/src/data/lessons.ts` | All lesson definitions with BiText content and module metadata |
+| `client/src/data/projects.ts` | 15 gacha projects (5 per track) with rarity tiers |
+| `client/src/lib/i18n.ts` | `I18nProvider`, `useI18n()`, `t(BiText, lang)`, `UI` constants |
+| `client/src/lib/theme.ts` | `ThemeProvider`, `useTheme()`, beige/slate themes via `data-theme` |
+| `client/src/components/Sidebar.tsx` | Module-grouped sidebar, progress, language + theme toggles |
+| `client/src/components/Blocks.tsx` | All block renderers: Text, Heading, Callout, Quiz, KeyConcepts, Challenge |
+| `client/src/components/LiveEditor.tsx` | Full-featured CodeMirror editor with fullscreen, console, run modes |
+| `client/src/components/GachaProject.tsx` | Gacha pull UI, project card, drop rate table |
+| `client/src/components/FinalProjectEditor.tsx` | Multi-tab HTML/CSS/JS workspace with save-to-localStorage |
+| `client/src/components/Achievements.tsx` | Badge strip component |
+| `client/src/hooks/use-progress.ts` | localStorage progress hooks |
+| `client/src/hooks/use-achievements.ts` | Computes 9 achievement unlock states |
+| `client/src/pages/Home.tsx` | Landing page with course cards + achievements strip |
+| `client/src/pages/LessonPage.tsx` | Lesson header, block renderer switch, prev/next nav |
 
 ### Backend (`server/`)
-| File | Purpose |
-|------|---------|
-| `server/routes.ts` | `GET /api/progress/:userId`, `POST /api/progress` |
-| `server/storage.ts` | PostgreSQL CRUD via Drizzle ORM |
+Minimal Express server that serves the Vite frontend. No database for user progress (localStorage only).
 
-### Database (`shared/schema.ts`)
+## Data Patterns
+
+### BiText
+All user-facing strings: `{ en: string; id: string }`.  
+**Always call `t(biText, lang)` — never render a BiText object as a React child directly.**
+
+### Block Types
+`text | heading | callout | editor | quiz | key-concepts | challenge`
+
+### Lesson Module
+```typescript
+module?: { number: number; title: BiText }
 ```
-user_progress(id, userId, topicId, completedAt)
-```
+Groups lessons into modules for sidebar display. Module number is used for grouping and sorting.
 
-## Bilingual System
+### Storage Keys (localStorage)
+| Key | Value |
+|-----|-------|
+| `webdevlearn_progress` | JSON array of completed topicId strings |
+| `webdevlearn_lang` | `'en'` or `'id'` |
+| `webdevlearn_theme` | `'beige'` or `'slate'` |
+| `webdevlearn_gacha_HTML` | Pulled project ID for HTML track |
+| `webdevlearn_gacha_CSS` | Pulled project ID for CSS track |
+| `webdevlearn_gacha_JavaScript` | Pulled project ID for JS track |
+| `webdevlearn_project_work_HTML` | `{ html, css, js, savedAt }` — final project code |
+| `webdevlearn_project_work_CSS` | same |
+| `webdevlearn_project_work_JavaScript` | same |
 
-All user-facing strings use the `BiText = { en: string; id: string }` type.  
-**Always call `t(biText, lang)` before rendering** — never render a BiText object directly.
+## Themes
+
+Two themes via `data-theme` attribute on `<html>`:
+- `beige` — warm cream/parchment (default)
+- `slate` — cool blue-grey
+
+Switched in the sidebar footer. Applied immediately and persisted to localStorage. Inline script in `client/index.html` prevents flash of wrong theme on load.
 
 ## Running
 

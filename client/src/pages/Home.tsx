@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Play, Code, Palette, Zap } from 'lucide-react';
 import { LESSONS } from '@/data/lessons';
 import { useI18n, UI, t } from '@/lib/i18n';
+import { Achievements } from '@/components/Achievements';
 
 export default function Home() {
   const { lang } = useI18n();
@@ -74,6 +75,15 @@ export default function Home() {
             <div className="text-xs text-muted-foreground mt-0.5">{jsCount} {lang === 'id' ? 'pelajaran' : 'lessons'}</div>
           </div>
         </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.35 }}
+        className="w-full mb-10"
+      >
+        <Achievements />
       </motion.div>
 
       <motion.div

@@ -1,9 +1,147 @@
 import React, { useState } from 'react';
-import { Lightbulb, AlertTriangle, Info, ShieldCheck, CheckCircle2, XCircle } from 'lucide-react';
+import { Lightbulb, AlertTriangle, Info, ShieldCheck, CheckCircle2, XCircle, ListChecks, Code, Eye, HelpCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import type { CalloutBlock, TextBlock, HeadingBlock, QuizBlock } from '@/data/lessons';
+import type { CalloutBlock, TextBlock, HeadingBlock, QuizBlock, KeyConceptsBlock, ChallengeBlock } from '@/data/lessons';
 import { useMarkComplete } from '@/hooks/use-progress';
 import { useI18n, UI, t } from '@/lib/i18n';
+import { LiveEditor } from './LiveEditor';
+import CodeMirror from '@uiw/react-codemirror';
+import { html } from '@codemirror/lang-html';
+import { css } from '@codemirror/lang-css';
+import { javascript } from '@codemirror/lang-javascript';
+import { githubLight } from '@uiw/codemirror-theme-github';
+
+const langExtensions = {
+  html: [html()],
+  css: [css()],
+  javascript: [javascript({ jsx: true })]
+};
+
+export function KeyConceptsRenderer({ block }: { block: KeyConceptsBlock }) {
+  const { lang } = useI18n();
+  return (
+    <div className="my-8 p-6 rounded-xl border bg-accent/5 border-accent/20" data-testid="key-concepts-block">
+      <div className="flex items-center gap-2 mb-4">
+        <div className="p-1.5 rounded-lg bg-accent/10 text-accent">
+          <ListChecks className="w-5 h-5" />
+        </div>
+        <h3 className="font-semibold text-lg text-foreground">
+          {lang === 'id' ? 'Konsep Kunci' : 'Key Concepts'}
+        </h3>
+      </div>
+      <ul className="space-y-3">
+        {block.concepts.map((concept, idx) => (
+          <li key={idx} className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-accent" />
+            <span>{t(concept, lang)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function ChallengeRenderer({ block }: { block: ChallengeBlock }) {
+  const { lang } = useI18n();
+  const [showSolution, setShowSolution] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+
+  return (
+    <div className="my-8 space-y-4" data-testid="challenge-block">
+      <div className="p-5 rounded-xl border bg-secondary/30 border-border">
+        <div className="flex items-center gap-2 mb-3">
+          <Code className="w-5 h-5 text-primary" />
+          <h3 className="font-bold text-foreground">
+            {lang === 'id' ? 'Tantangan Coding' : 'Coding Challenge'}
+          </h3>
+        </div>
+        <p className="text-[0.9375rem] text-muted-foreground leading-relaxed mb-4">
+          {t(block.instruction, lang)}
+        </p>
+
+        <LiveEditor 
+          block={{
+            id: block.id + '-editor',
+            type: 'editor',
+            language: block.language,
+            initialCode: block.starterCode
+          }} 
+        />
+
+        <div className="flex flex-wrap gap-3 mt-4">
+          <button
+            onClick={() => setShowSolution(!showSolution)}
+            data-testid="button-show-solution"
+            className="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover-elevate active-elevate-2 transition-all flex items-center gap-2"
+          >
+            <Eye className="w-4 h-4" />
+            {showSolution 
+              ? (lang === 'id' ? 'Sembunyikan Solusi' : 'Hide Solution')
+              : (lang === 'id' ? 'Lihat Solusi' : 'Show Solution')}
+          </button>
+
+          {block.hint && (
+            <button
+              onClick={() => setShowHint(!showHint)}
+              data-testid="button-toggle-hint"
+              className="px-4 py-2 text-sm font-medium variant-outline border border-border rounded-lg hover-elevate active-elevate-2 transition-all flex items-center gap-2"
+            >
+              <HelpCircle className="w-4 h-4" />
+              {lang === 'id' ? 'Petunjuk' : 'Hint'}
+            </button>
+          )}
+        </div>
+
+        <AnimatePresence>
+          {showHint && block.hint && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="mt-4 p-4 rounded-lg bg-amber-50 border border-amber-100 text-amber-900 text-sm dark:bg-amber-950/20 dark:border-amber-900/30 dark:text-amber-200">
+                <span className="font-semibold">{lang === 'id' ? 'Petunjuk:' : 'Hint:'}</span> {t(block.hint, lang)}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {showSolution && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="mt-6 space-y-2">
+                <h4 className="text-sm font-semibold text-foreground">
+                  {lang === 'id' ? 'Solusi' : 'Solution'}
+                </h4>
+                <div className="rounded-lg border overflow-hidden bg-[#f6f8fa]">
+                  <CodeMirror
+                    value={block.solutionCode}
+                    height="auto"
+                    theme={githubLight}
+                    extensions={langExtensions[block.language]}
+                    readOnly={true}
+                    basicSetup={{
+                      lineNumbers: true,
+                      foldGutter: false,
+                      highlightActiveLineGutter: false,
+                      dropCursor: false,
+                    }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
 export function TextRenderer({ block }: { block: TextBlock }) {
   const { lang } = useI18n();
@@ -46,6 +184,11 @@ export function CalloutRenderer({ block }: { block: CalloutBlock }) {
       icon: ShieldCheck,
       className: 'bg-purple-50 border-purple-200 text-purple-900 dark:bg-purple-950/30 dark:border-purple-900 dark:text-purple-200',
       label: { en: 'Best Practice', id: 'Praktik Terbaik' }
+    },
+    'mistake': {
+      icon: XCircle,
+      className: 'bg-destructive/10 border-destructive/20 text-destructive dark:bg-destructive/20 dark:border-destructive/30 dark:text-red-400',
+      label: { en: 'Common Mistake', id: 'Kesalahan Umum' }
     }
   };
 

@@ -1,6 +1,6 @@
 import type { Lang, BiText } from '@/lib/i18n';
 
-export type BlockType = 'text' | 'callout' | 'editor' | 'quiz' | 'heading';
+export type BlockType = 'text' | 'callout' | 'editor' | 'quiz' | 'heading' | 'key-concepts' | 'challenge';
 
 export interface BaseBlock { id: string; type: BlockType; }
 
@@ -15,7 +15,7 @@ export interface HeadingBlock extends BaseBlock {
 }
 export interface CalloutBlock extends BaseBlock {
   type: 'callout';
-  variant: 'tip' | 'warning' | 'note' | 'best-practice';
+  variant: 'tip' | 'warning' | 'note' | 'best-practice' | 'mistake';
   content: BiText;
 }
 export interface EditorBlock extends BaseBlock {
@@ -31,8 +31,25 @@ export interface QuizBlock extends BaseBlock {
   correctAnswer: number;
   explanation: BiText;
 }
+export interface KeyConceptsBlock extends BaseBlock {
+  type: 'key-concepts';
+  concepts: BiText[];
+}
+export interface ChallengeBlock extends BaseBlock {
+  type: 'challenge';
+  instruction: BiText;
+  starterCode: string;
+  language: 'html' | 'css' | 'javascript';
+  solutionCode: string;
+  hint?: BiText;
+}
 
-export type LessonBlock = TextBlock | HeadingBlock | CalloutBlock | EditorBlock | QuizBlock;
+export type LessonBlock = TextBlock | HeadingBlock | CalloutBlock | EditorBlock | QuizBlock | KeyConceptsBlock | ChallengeBlock;
+
+export interface LessonModule {
+  number: number;
+  title: BiText;
+}
 
 export interface Lesson {
   id: string;
@@ -40,16 +57,154 @@ export interface Lesson {
   category: 'HTML' | 'CSS' | 'JavaScript';
   title: BiText;
   description: BiText;
+  module?: LessonModule;
   blocks: LessonBlock[];
   isProject?: boolean;
 }
 
 export const LESSONS: Lesson[] = [
-  // ─── HTML 1 ───────────────────────────────────────────────────────────────
+  // ─── HTML Module 1: Introduction ──────────────────────────────────────────
+  {
+    id: 'html-what-is-html',
+    topicId: 'html_0a',
+    category: 'HTML',
+    module: { number: 1, title: { en: 'Introduction', id: 'Pendahuluan' } },
+    title: { en: 'What is HTML?', id: 'Apa itu HTML?' },
+    description: {
+      en: 'Learn about the backbone of the World Wide Web and how it structures everything you see online.',
+      id: 'Pelajari tentang tulang punggung World Wide Web dan bagaimana ia menyusun semua yang Anda lihat secara online.'
+    },
+    blocks: [
+      { id: 'kc1', type: 'key-concepts', concepts: [
+        { en: 'HTML stands for HyperText Markup Language', id: 'HTML adalah singkatan dari HyperText Markup Language' },
+        { en: 'It is the standard language for creating web pages', id: 'Ini adalah bahasa standar untuk membuat halaman web' },
+        { en: 'HTML uses "tags" to describe the structure of a page', id: 'HTML menggunakan "tag" untuk mendeskripsikan struktur halaman' }
+      ]},
+      { id: 't1', type: 'text', content: {
+        en: 'Imagine a building. The HTML is like the structure — the walls, floors, and ceilings. It defines where the headings, paragraphs, and images go. Without HTML, there would be no web as we know it.',
+        id: 'Bayangkan sebuah bangunan. HTML seperti strukturnya — dinding, lantai, dan langit-langit. Ini menentukan di mana judul, paragraf, dan gambar berada. Tanpa HTML, tidak akan ada web seperti yang kita kenal.'
+      }},
+      { id: 't2', type: 'text', content: {
+        en: 'HTML is not a programming language; it is a markup language. It tells the browser how to display content by wrapping it in tags like <h1> for a heading or <p> for a paragraph.',
+        id: 'HTML bukanlah bahasa pemrograman; ini adalah bahasa markup. Ini memberi tahu browser cara menampilkan konten dengan membungkusnya dalam tag seperti <h1> untuk judul atau <p> untuk paragraf.'
+      }},
+      { id: 'c1', type: 'callout', variant: 'tip', content: {
+        en: 'Most HTML elements have an opening tag <html> and a closing tag </html>.',
+        id: 'Kebanyakan elemen HTML memiliki tag pembuka <html> dan tag penutup </html>.'
+      }},
+      { id: 'e1', type: 'editor', language: 'html', initialCode: '<h1>This is a heading</h1>\n<p>This is a paragraph of text.</p>' },
+      { id: 'q1', type: 'quiz',
+        question: { en: 'What does HTML stand for?', id: 'Apa kepanjangan dari HTML?' },
+        options: [
+          { en: 'HyperText Markup Language', id: 'HyperText Markup Language' },
+          { en: 'HighText Machine Language', id: 'HighText Machine Language' },
+          { en: 'HyperLink and Text Management', id: 'HyperLink and Text Management' },
+          { en: 'Home Tool Markup Language', id: 'Home Tool Markup Language' }
+        ],
+        correctAnswer: 0,
+        explanation: {
+          en: 'HTML stands for HyperText Markup Language.',
+          id: 'HTML adalah singkatan dari HyperText Markup Language.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'html-how-web-works',
+    topicId: 'html_0b',
+    category: 'HTML',
+    module: { number: 1, title: { en: 'Introduction', id: 'Pendahuluan' } },
+    title: { en: 'How Websites Work', id: 'Bagaimana Situs Web Bekerja' },
+    description: {
+      en: 'Understand the journey of a website from a server to your browser.',
+      id: 'Pahami perjalanan situs web dari server ke browser Anda.'
+    },
+    blocks: [
+      { id: 'kc1', type: 'key-concepts', concepts: [
+        { en: 'Browsers (Chrome, Safari) read HTML code', id: 'Browser (Chrome, Safari) membaca kode HTML' },
+        { en: 'Servers store website files', id: 'Server menyimpan file situs web' },
+        { en: 'The Internet connects your browser to the server', id: 'Internet menghubungkan browser Anda ke server' }
+      ]},
+      { id: 't1', type: 'text', content: {
+        en: 'When you type a URL into your browser, it sends a request over the internet to a server. The server then sends back files (HTML, CSS, JS) which your browser "renders" or translates into the visual page you see.',
+        id: 'Saat Anda mengetik URL ke browser, ia mengirimkan permintaan melalui internet ke server. Server kemudian mengirimkan kembali file (HTML, CSS, JS) yang "dirender" atau diterjemahkan oleh browser Anda ke dalam halaman visual yang Anda lihat.'
+      }},
+      { id: 't2', type: 'text', content: {
+        en: 'Think of the browser as a translator. It reads the code and follows the instructions to draw the page correctly.',
+        id: 'Bayangkan browser sebagai penerjemah. Ia membaca kode dan mengikuti instruksi untuk menggambar halaman dengan benar.'
+      }},
+      { id: 'c1', type: 'callout', variant: 'note', content: {
+        en: 'HTML provides the content, CSS provides the style, and JavaScript provides the behavior.',
+        id: 'HTML menyediakan konten, CSS menyediakan gaya, dan JavaScript menyediakan perilaku.'
+      }},
+      { id: 'e1', type: 'editor', language: 'html', initialCode: '<!-- Your browser reads this and shows a title -->\n<h1>The Web is Amazing!</h1>' },
+      { id: 'q1', type: 'quiz',
+        question: { en: 'Which software is responsible for rendering HTML code?', id: 'Perangkat lunak mana yang bertanggung jawab untuk merender kode HTML?' },
+        options: [
+          { en: 'The Operating System', id: 'Sistem Operasi' },
+          { en: 'The Web Browser', id: 'Browser Web' },
+          { en: 'The Server', id: 'Server' },
+          { en: 'The Search Engine', id: 'Mesin Pencari' }
+        ],
+        correctAnswer: 1,
+        explanation: {
+          en: 'Web browsers like Chrome, Firefox, and Safari are designed to read HTML and display it as a web page.',
+          id: 'Browser web seperti Chrome, Firefox, dan Safari dirancang untuk membaca HTML dan menampilkannya sebagai halaman web.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'html-first-page',
+    topicId: 'html_0c',
+    category: 'HTML',
+    module: { number: 1, title: { en: 'Introduction', id: 'Pendahuluan' } },
+    title: { en: 'Your First HTML Page', id: 'Halaman HTML Pertama Anda' },
+    description: {
+      en: 'Create a real HTML file structure and see it come to life.',
+      id: 'Buat struktur file HTML asli dan lihat hasilnya.'
+    },
+    blocks: [
+      { id: 'kc1', type: 'key-concepts', concepts: [
+        { en: 'HTML files end with .html extension', id: 'File HTML berakhiran dengan ekstensi .html' },
+        { en: 'index.html is the standard name for a home page', id: 'index.html adalah nama standar untuk halaman beranda' },
+        { en: 'Every page needs a basic structure', id: 'Setiap halaman membutuhkan struktur dasar' }
+      ]},
+      { id: 't1', type: 'text', content: {
+        en: 'To build a website, you create text files with a ".html" extension. The most important file is usually called "index.html", which servers look for by default.',
+        id: 'Untuk membangun situs web, Anda membuat file teks dengan ekstensi ".html". File yang paling penting biasanya disebut "index.html", yang dicari server secara default.'
+      }},
+      { id: 't2', type: 'text', content: {
+        en: 'Even the simplest page should include the <!DOCTYPE html> declaration to ensure modern standards are used.',
+        id: 'Bahkan halaman yang paling sederhana pun harus menyertakan deklarasi <!DOCTYPE html> untuk memastikan standar modern digunakan.'
+      }},
+      { id: 'c1', type: 'callout', variant: 'best-practice', content: {
+        en: 'Keep your filenames lowercase and avoid spaces — use hyphens instead!',
+        id: 'Gunakan huruf kecil untuk nama file Anda dan hindari spasi — gunakan tanda hubung!'
+      }},
+      { id: 'e1', type: 'editor', language: 'html', initialCode: '<!DOCTYPE html>\n<html>\n<body>\n  <h1>Hello World!</h1>\n  <p>This is my first webpage.</p>\n</body>\n</html>' },
+      { id: 'q1', type: 'quiz',
+        question: { en: 'What is the standard file extension for web pages?', id: 'Apa ekstensi file standar untuk halaman web?' },
+        options: [
+          { en: '.txt', id: '.txt' },
+          { en: '.web', id: '.web' },
+          { en: '.html', id: '.html' },
+          { en: '.site', id: '.site' }
+        ],
+        correctAnswer: 2,
+        explanation: {
+          en: '.html is the required extension for browsers to recognize the file as an HTML document.',
+          id: '.html adalah ekstensi yang diperlukan agar browser mengenali file sebagai dokumen HTML.'
+        }
+      }
+    ]
+  },
+  // ─── HTML Module 1: Document Structure (Existing) ──────────────────────────
   {
     id: 'html-document-structure',
     topicId: 'html_1',
     category: 'HTML',
+    module: { number: 1, title: { en: 'Introduction', id: 'Pendahuluan' } },
     title: { en: 'Document Structure', id: 'Struktur Dokumen' },
     description: {
       en: 'Every HTML page shares a common skeleton. Learn the essential tags that form the foundation of any webpage.',
@@ -100,17 +255,23 @@ export const LESSONS: Lesson[] = [
     ]
   },
 
-  // ─── HTML 2 ───────────────────────────────────────────────────────────────
+  // ─── HTML Module 2: Text Content ──────────────────────────────────────────
   {
     id: 'html-headings-text',
     topicId: 'html_2',
     category: 'HTML',
+    module: { number: 2, title: { en: 'Text Content', id: 'Konten Teks' } },
     title: { en: 'Headings & Text', id: 'Judul & Teks' },
     description: {
       en: 'Structure your content clearly with headings, paragraphs, bold, and italic text.',
       id: 'Susun konten Anda dengan jelas menggunakan judul, paragraf, teks tebal, dan teks miring.'
     },
     blocks: [
+      { id: 'kc1', type: 'key-concepts', concepts: [
+        { en: 'Headings go from <h1> (largest) to <h6> (smallest)', id: 'Judul berkisar dari <h1> (terbesar) hingga <h6> (terkecil)' },
+        { en: 'Paragraphs use the <p> tag', id: 'Paragraf menggunakan tag <p>' },
+        { en: 'Semantic tags (<strong>, <em>) convey meaning', id: 'Tag semantik (<strong>, <em>) menyampaikan makna' }
+      ]},
       { id: 'h1', type: 'heading', level: 2, content: { en: 'Hierarchy Matters', id: 'Hierarki Itu Penting' } },
       {
         id: 't1', type: 'text',
@@ -147,12 +308,102 @@ export const LESSONS: Lesson[] = [
       }
     ]
   },
-
-  // ─── HTML 3 ───────────────────────────────────────────────────────────────
+  {
+    id: 'html-inline-elements',
+    topicId: 'html_2b',
+    category: 'HTML',
+    module: { number: 2, title: { en: 'Text Content', id: 'Konten Teks' } },
+    title: { en: 'Bold, Italic & Inline Elements', id: 'Teks Tebal, Miring & Elemen Inline' },
+    description: {
+      en: 'Learn how to format text within a sentence using inline elements.',
+      id: 'Pelajari cara memformat teks dalam sebuah kalimat menggunakan elemen inline.'
+    },
+    blocks: [
+      { id: 'kc1', type: 'key-concepts', concepts: [
+        { en: 'Inline elements do not start on a new line', id: 'Elemen inline tidak dimulai pada baris baru' },
+        { en: 'Use <strong> for importance and <em> for emphasis', id: 'Gunakan <strong> untuk kepentingan dan <em> untuk penekanan' },
+        { en: '<mark>, <u>, <small> are other common inline tags', id: '<mark>, <u>, <small> adalah tag inline umum lainnya' }
+      ]},
+      { id: 't1', type: 'text', content: {
+        en: 'Inline elements only take up as much width as necessary. They stay "in line" with the surrounding text. This is different from block-level elements (like <h1> or <p>), which always start on a new line.',
+        id: 'Elemen inline hanya mengambil lebar sebanyak yang diperlukan. Mereka tetap "sejajar" dengan teks di sekitarnya. Ini berbeda dari elemen level-blok (seperti <h1> atau <p>), yang selalu dimulai pada baris baru.'
+      }},
+      { id: 't2', type: 'text', content: {
+        en: 'Besides <strong> and <em>, you can use <mark> to highlight text, <small> for fine print, and <u> for underlines (though underlines should be used sparingly to avoid confusion with links).',
+        id: 'Selain <strong> dan <em>, Anda dapat menggunakan <mark> untuk menyorot teks, <small> untuk tulisan kecil, dan <u> untuk garis bawah (meskipun garis bawah harus digunakan dengan hemat agar tidak tertukar dengan tautan).'
+      }},
+      { id: 'c1', type: 'callout', variant: 'mistake', content: {
+        en: 'Don\'t use <b> or <i> just for styling. Use <strong> and <em> to give the text semantic meaning.',
+        id: 'Jangan gunakan <b> atau <i> hanya untuk gaya. Gunakan <strong> dan <em> untuk memberikan makna semantik pada teks.'
+      }},
+      { id: 'e1', type: 'editor', language: 'html', initialCode: '<p>This sentence has <mark>highlighted</mark>, <strong>bold</strong>, <em>italic</em>, and <small>small</small> text.</p>' },
+      { id: 'q1', type: 'quiz',
+        question: { en: 'What is the main characteristic of an inline element?', id: 'Apa karakteristik utama dari elemen inline?' },
+        options: [
+          { en: 'It always starts on a new line', id: 'Selalu dimulai pada baris baru' },
+          { en: 'It only takes up as much width as its content', id: 'Hanya mengambil lebar sebanyak kontennya' },
+          { en: 'It is used for main titles only', id: 'Hanya digunakan untuk judul utama' },
+          { en: 'It cannot contain text', id: 'Tidak dapat berisi teks' }
+        ],
+        correctAnswer: 1,
+        explanation: {
+          en: 'Inline elements do not force a new line and only occupy the width of their content.',
+          id: 'Elemen inline tidak memaksa baris baru dan hanya menempati lebar kontennya.'
+        }
+      }
+    ]
+  },
+  {
+    id: 'html-line-breaks',
+    topicId: 'html_2c',
+    category: 'HTML',
+    module: { number: 2, title: { en: 'Text Content', id: 'Konten Teks' } },
+    title: { en: 'Line Breaks & Horizontal Rules', id: 'Garis Baru & Garis Horizontal' },
+    description: {
+      en: 'Control the flow and separation of your content with <br> and <hr>.',
+      id: 'Kontrol alur dan pemisahan konten Anda dengan <br> dan <hr>.'
+    },
+    blocks: [
+      { id: 'kc1', type: 'key-concepts', concepts: [
+        { en: '<br> creates a single line break', id: '<br> membuat satu garis baru' },
+        { en: '<hr> creates a horizontal thematic break', id: '<hr> membuat garis pemisah horizontal' },
+        { en: "Both are 'empty' tags with no closing tag", id: "Keduanya adalah tag 'kosong' tanpa tag penutup" }
+      ]},
+      { id: 't1', type: 'text', content: {
+        en: 'Sometimes you need to start a new line without starting a new paragraph. The <br> tag is used for this. It is an empty tag, meaning it doesn\'t have a closing tag.',
+        id: 'Terkadang Anda perlu memulai baris baru tanpa memulai paragraf baru. Tag <br> digunakan untuk ini. Ini adalah tag kosong, artinya tidak memiliki tag penutup.'
+      }},
+      { id: 't2', type: 'text', content: {
+        en: 'The <hr> tag is used to separate content sections visually with a horizontal line. It represents a thematic break in the story or a shift in topic.',
+        id: 'Tag <hr> digunakan untuk memisahkan bagian konten secara visual dengan garis horizontal. Ini mewakili jeda tematik dalam cerita atau pergeseran topik.'
+      }},
+      { id: 'c1', type: 'callout', variant: 'warning', content: {
+        en: 'Don\'t use <br> to create large spaces between paragraphs. Use CSS margins instead!',
+        id: 'Jangan gunakan <br> untuk membuat spasi besar antar paragraf. Gunakan margin CSS sebagai gantinya!'
+      }},
+      { id: 'e1', type: 'editor', language: 'html', initialCode: '<p>First line.<br>Second line (same paragraph).</p>\n<hr>\n<p>New section after a horizontal rule.</p>' },
+      { id: 'q1', type: 'quiz',
+        question: { en: 'Which tag is used to create a horizontal line?', id: 'Tag mana yang digunakan untuk membuat garis horizontal?' },
+        options: [
+          { en: '<line>', id: '<line>' },
+          { en: '<br>', id: '<br>' },
+          { en: '<hr>', id: '<hr>' },
+          { en: '<divider>', id: '<divider>' }
+        ],
+        correctAnswer: 2,
+        explanation: {
+          en: '<hr> stands for Horizontal Rule.',
+          id: '<hr> adalah singkatan dari Horizontal Rule (Garis Horizontal).'
+        }
+      }
+    ]
+  },
+  // ─── HTML Module 3: Links & Media ──────────────────────────────────────────
   {
     id: 'html-links-anchors',
     topicId: 'html_3',
     category: 'HTML',
+    module: { number: 3, title: { en: 'Links & Media', id: 'Tautan & Media' } },
     title: { en: 'Links & Anchors', id: 'Tautan & Jangkar' },
     description: {
       en: 'Connect pages and navigate within a page using anchor tags.',
@@ -441,6 +692,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-selectors',
     topicId: 'css_1',
     category: 'CSS',
+    module: { number: 1, title: { en: 'CSS Basics', id: 'Dasar CSS' } },
     title: { en: 'Selectors', id: 'Selektor' },
     description: {
       en: 'Target HTML elements with precision using CSS selectors.',
@@ -490,6 +742,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-box-model',
     topicId: 'css_2',
     category: 'CSS',
+    module: { number: 2, title: { en: 'Box Model', id: 'Model Kotak' } },
     title: { en: 'Box Model', id: 'Model Kotak' },
     description: {
       en: 'Understand how every HTML element is a box with margin, border, padding, and content.',
@@ -539,6 +792,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-flexbox',
     topicId: 'css_3',
     category: 'CSS',
+    module: { number: 3, title: { en: 'Layout', id: 'Tata Letak' } },
     title: { en: 'Flexbox', id: 'Flexbox' },
     description: {
       en: 'Build one-dimensional layouts with the powerful Flexbox system.',
@@ -588,6 +842,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-grid',
     topicId: 'css_4',
     category: 'CSS',
+    module: { number: 3, title: { en: 'Layout', id: 'Tata Letak' } },
     title: { en: 'CSS Grid', id: 'CSS Grid' },
     description: {
       en: 'Create complex two-dimensional layouts with CSS Grid.',
@@ -637,6 +892,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-colors',
     topicId: 'css_5',
     category: 'CSS',
+    module: { number: 1, title: { en: 'CSS Basics', id: 'Dasar CSS' } },
     title: { en: 'Colors & Backgrounds', id: 'Warna & Latar Belakang' },
     description: {
       en: 'Apply colors using hex, RGB, HSL, and create beautiful backgrounds.',
@@ -686,6 +942,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-typography',
     topicId: 'css_6',
     category: 'CSS',
+    module: { number: 2, title: { en: 'Box Model', id: 'Model Kotak' } },
     title: { en: 'Typography', id: 'Tipografi' },
     description: {
       en: 'Control fonts, sizes, spacing, and text styling for readable, beautiful content.',
@@ -735,6 +992,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-transitions',
     topicId: 'css_7',
     category: 'CSS',
+    module: { number: 3, title: { en: 'Layout', id: 'Tata Letak' } },
     title: { en: 'Transitions & Animations', id: 'Transisi & Animasi' },
     description: {
       en: 'Bring your UI to life with smooth CSS transitions and keyframe animations.',
@@ -784,6 +1042,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-responsive',
     topicId: 'css_8',
     category: 'CSS',
+    module: { number: 4, title: { en: 'Responsive Design', id: 'Desain Responsif' } },
     title: { en: 'Responsive Design', id: 'Desain Responsif' },
     description: {
       en: 'Make your website look great on any screen size with media queries.',
@@ -833,6 +1092,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-variables',
     topicId: 'js_1',
     category: 'JavaScript',
+    module: { number: 1, title: { en: 'Fundamentals', id: 'Dasar-dasar' } },
     title: { en: 'Variables & Types', id: 'Variabel & Tipe Data' },
     description: {
       en: 'Store and work with data using variables and JavaScript\'s core data types.',
@@ -882,6 +1142,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-functions',
     topicId: 'js_2',
     category: 'JavaScript',
+    module: { number: 1, title: { en: 'Fundamentals', id: 'Dasar-dasar' } },
     title: { en: 'Functions', id: 'Fungsi' },
     description: {
       en: 'Create reusable blocks of code with functions and arrow functions.',
@@ -931,6 +1192,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-dom',
     topicId: 'js_3',
     category: 'JavaScript',
+    module: { number: 2, title: { en: 'DOM & Events', id: 'DOM & Event' } },
     title: { en: 'DOM Manipulation', id: 'Manipulasi DOM' },
     description: {
       en: 'Read and modify HTML elements dynamically using the Document Object Model.',
@@ -980,6 +1242,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-events',
     topicId: 'js_4',
     category: 'JavaScript',
+    module: { number: 2, title: { en: 'DOM & Events', id: 'DOM & Event' } },
     title: { en: 'Event Listeners', id: 'Event Listener' },
     description: {
       en: 'Respond to user actions like clicks, keypresses, and form submissions.',
@@ -1029,6 +1292,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-arrays',
     topicId: 'js_5',
     category: 'JavaScript',
+    module: { number: 3, title: { en: 'Data & Logic', id: 'Data & Logika' } },
     title: { en: 'Arrays & Loops', id: 'Array & Perulangan' },
     description: {
       en: 'Store collections of data and process them efficiently with loops and array methods.',
@@ -1078,6 +1342,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-conditionals',
     topicId: 'js_6',
     category: 'JavaScript',
+    module: { number: 3, title: { en: 'Data & Logic', id: 'Data & Logika' } },
     title: { en: 'Conditionals', id: 'Kondisional' },
     description: {
       en: 'Control program flow with if/else statements and logical operators.',
@@ -1127,6 +1392,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-fetch',
     topicId: 'js_7',
     category: 'JavaScript',
+    module: { number: 4, title: { en: 'Advanced JS', id: 'JS Lanjutan' } },
     title: { en: 'Fetch & Promises', id: 'Fetch & Promise' },
     description: {
       en: 'Load data from APIs asynchronously using the Fetch API and async/await.',
@@ -1176,6 +1442,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-es6',
     topicId: 'js_8',
     category: 'JavaScript',
+    module: { number: 4, title: { en: 'Advanced JS', id: 'JS Lanjutan' } },
     title: { en: 'ES6 Features', id: 'Fitur ES6' },
     description: {
       en: 'Write modern, cleaner JavaScript using ES6+ features like destructuring, spread, and modules.',
@@ -1238,6 +1505,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-final-project',
     topicId: 'css_project',
     category: 'CSS',
+    module: { number: 5, title: { en: 'Final Project', id: 'Proyek Akhir' } },
     isProject: true,
     title: { en: 'CSS Final Project', id: 'Proyek Akhir CSS' },
     description: {
@@ -1252,6 +1520,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-final-project',
     topicId: 'js_project',
     category: 'JavaScript',
+    module: { number: 5, title: { en: 'Final Project', id: 'Proyek Akhir' } },
     isProject: true,
     title: { en: 'JavaScript Final Project', id: 'Proyek Akhir JavaScript' },
     description: {

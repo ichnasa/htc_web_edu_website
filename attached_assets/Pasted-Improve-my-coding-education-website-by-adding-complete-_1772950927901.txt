@@ -1,0 +1,263 @@
+Improve my coding education website by adding complete CSS and JavaScript course structures similar to professional learning platforms.
+
+Context:
+The website already teaches HTML and contains lesson pages with explanations and a live code playground. I want to expand it into a full frontend learning platform.
+
+Your task is to add two new courses: CSS and JavaScript, with a structured curriculum, lesson pages, and navigation.
+
+---
+
+1. ADD NEW COURSES
+
+Create two new courses:
+
+• CSS Course
+• JavaScript Course
+
+Each course should have:
+
+* a course overview page
+* a sidebar lesson list
+* progress tracking
+* individual lesson pages
+* interactive code examples
+
+---
+
+2. COURSE SIDEBAR NAVIGATION
+
+Add a sidebar for each course listing all lessons grouped by modules.
+
+Example structure:
+
+CSS Course
+
+Module 1 – CSS Fundamentals
+1 What is CSS
+2 How CSS Works
+3 CSS Syntax
+4 Selectors
+5 Colors
+6 Units
+
+Module 2 – Typography
+7 Fonts
+8 Font Size
+9 Line Height
+10 Text Alignment
+
+Completed lessons should show a checkmark.
+
+Highlight the current lesson.
+
+---
+
+3. CSS COURSE STRUCTURE
+
+Create the following modules and lessons.
+
+MODULE 1 – CSS FUNDAMENTALS
+1 What is CSS
+2 How CSS Works
+3 CSS Syntax
+4 Selectors
+5 Colors
+6 Units
+
+MODULE 2 – TYPOGRAPHY
+7 Fonts and Font Families
+8 Font Size and Weight
+9 Line Height and Letter Spacing
+10 Text Alignment
+11 Text Decoration
+
+MODULE 3 – BOX MODEL
+12 The CSS Box Model
+13 Margin
+14 Padding
+15 Borders
+16 Width and Height
+17 Box Sizing
+
+MODULE 4 – LAYOUT BASICS
+18 Display Property
+19 Block vs Inline Elements
+20 Position Property
+21 Z-Index
+
+MODULE 5 – FLEXBOX
+22 Introduction to Flexbox
+23 Flex Container
+24 Flex Direction
+25 Justify Content
+26 Align Items
+27 Flex Wrap
+28 Flex Grow and Shrink
+
+MODULE 6 – CSS GRID
+29 Introduction to Grid
+30 Grid Columns and Rows
+31 Grid Template Areas
+32 Grid Gap
+33 Responsive Grid Layouts
+
+MODULE 7 – RESPONSIVE DESIGN
+34 Mobile First Design
+35 Media Queries
+36 Responsive Images
+37 Responsive Layout Patterns
+
+MODULE 8 – VISUAL STYLING
+38 Background Colors
+39 Background Images
+40 Gradients
+41 Shadows
+42 Borders and Radius
+
+MODULE 9 – ANIMATIONS
+43 CSS Transitions
+44 Transform Property
+45 Keyframe Animations
+46 Animation Timing
+
+MODULE 10 – MODERN CSS
+47 CSS Variables
+48 Fluid Typography
+49 Modern CSS Functions
+50 Custom Properties
+
+MODULE 11 – PROJECTS
+51 Responsive Landing Page
+52 Blog Layout
+53 Dashboard UI
+54 Portfolio Website
+
+---
+
+4. JAVASCRIPT COURSE STRUCTURE
+
+Create the following modules and lessons.
+
+MODULE 1 – JAVASCRIPT BASICS
+1 What is JavaScript
+2 Running JavaScript in the Browser
+3 Variables
+4 Data Types
+5 Operators
+
+MODULE 2 – CONTROL FLOW
+6 If Statements
+7 Comparison Operators
+8 Logical Operators
+9 Switch Statements
+
+MODULE 3 – LOOPS
+10 For Loop
+11 While Loop
+12 Break and Continue
+
+MODULE 4 – FUNCTIONS
+13 Function Basics
+14 Parameters
+15 Return Values
+16 Arrow Functions
+
+MODULE 5 – ARRAYS
+17 Creating Arrays
+18 Array Methods
+19 Looping Through Arrays
+20 Array Iteration Methods
+
+MODULE 6 – OBJECTS
+21 Creating Objects
+22 Object Properties
+23 Object Methods
+24 Nested Objects
+
+MODULE 7 – DOM MANIPULATION
+25 What is the DOM
+26 Selecting Elements
+27 Changing Content
+28 Changing Styles
+29 Creating Elements
+
+MODULE 8 – EVENTS
+30 Event Listeners
+31 Click Events
+32 Keyboard Events
+33 Form Events
+
+MODULE 9 – ADVANCED JAVASCRIPT
+34 Scope
+35 Closures
+36 Higher Order Functions
+37 Callbacks
+
+MODULE 10 – ASYNCHRONOUS JAVASCRIPT
+38 Async Code
+39 Promises
+40 Async Await
+41 Fetch API
+
+MODULE 11 – WORKING WITH APIs
+42 Fetching Data
+43 JSON Data
+44 Error Handling
+
+MODULE 12 – MODERN JAVASCRIPT
+45 let and const
+46 Template Literals
+47 Destructuring
+48 Spread Operator
+49 Modules
+
+MODULE 13 – PROJECTS
+50 Counter App
+51 To-Do List
+52 Calculator
+53 Weather App
+54 Quiz App
+
+---
+
+5. LESSON PAGE STRUCTURE
+
+Each lesson page should include:
+
+Lesson Header
+• course name
+• lesson number
+• progress indicator
+
+Lesson Content Sections
+• Key Concepts
+• Explanation
+• Tip or Best Practice
+• Common Mistakes
+• Code Example
+
+Interactive Playground
+• code editor
+• live preview
+• buttons: Run, Reset, Copy Code
+
+Challenge Section
+• small coding task
+• show solution button
+
+---
+
+6. UI AND DESIGN
+
+Improve the website UI:
+
+• modern card based layout
+• sidebar navigation
+• progress bars
+• soft shadows and rounded corners
+• good spacing and typography
+• responsive design
+
+Use HTML, CSS (Flexbox/Grid), and JavaScript.
+
+Return clean, reusable code components.

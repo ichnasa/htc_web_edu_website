@@ -2,12 +2,13 @@ import React, { useEffect } from 'react';
 import { useRoute, useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Trophy, Dices } from 'lucide-react';
-import { LESSONS } from '@/data/lessons';
+import { LESSONS, type KeyConceptsBlock, type ChallengeBlock } from '@/data/lessons';
 import { useProgress } from '@/hooks/use-progress';
-import { TextRenderer, HeadingRenderer, CalloutRenderer, QuizRenderer } from '@/components/Blocks';
+import { TextRenderer, HeadingRenderer, CalloutRenderer, QuizRenderer, KeyConceptsRenderer, ChallengeRenderer } from '@/components/Blocks';
 import { LiveEditor } from '@/components/LiveEditor';
 import { GachaProject } from '@/components/GachaProject';
 import { useI18n, UI, t } from '@/lib/i18n';
+import { Separator } from '@/components/ui/separator';
 
 export default function LessonPage() {
   const [, params] = useRoute('/lesson/:id');
@@ -42,15 +43,21 @@ export default function LessonPage() {
   const isCompleted = completedIds.has(lesson.topicId);
 
   const badgeColors = {
-    HTML: { bg: 'bg-[#e44d26]/10', text: 'text-[#e44d26]' },
-    CSS: { bg: 'bg-[#264de4]/10', text: 'text-[#264de4]' },
-    JavaScript: { bg: 'bg-[#c9a000]/10', text: 'text-[#997a00]' },
+    HTML: { bg: 'bg-[#e44d26]/10', text: 'text-[#e44d26]', accent: '#e44d26' },
+    CSS: { bg: 'bg-[#264de4]/10', text: 'text-[#264de4]', accent: '#264de4' },
+    JavaScript: { bg: 'bg-[#c9a000]/10', text: 'text-[#997a00]', accent: '#c9a000' },
   };
   const badge = badgeColors[lesson.category];
 
   const categoryLessons = LESSONS.filter(l => l.category === lesson.category);
-  const lessonNumberInCategory = categoryLessons.findIndex(l => l.id === lesson.id) + 1;
   const totalInCategory = categoryLessons.length;
+  const completedInCategory = categoryLessons.filter(l => completedIds.has(l.topicId)).length;
+  const categoryProgress = (completedInCategory / totalInCategory) * 100;
+
+  // Module info
+  const moduleLessons = categoryLessons.filter(l => l.module?.number === lesson.module?.number);
+  const lessonNumberInModule = moduleLessons.findIndex(l => l.id === lesson.id) + 1;
+  const totalInModule = moduleLessons.length;
 
   return (
     <motion.div
@@ -62,11 +69,29 @@ export default function LessonPage() {
     >
       {/* Header */}
       <header className="mb-8">
-        <div className="flex items-center gap-2 mb-3 flex-wrap">
+        {/* Line 1: Breadcrumb row */}
+        {lesson.module ? (
+          <div className="flex items-center gap-2 mb-3 text-sm text-muted-foreground font-medium">
+            <span className="bg-muted px-2 py-0.5 rounded text-foreground text-xs">
+              {lang === 'id' ? 'Modul' : 'Module'} {lesson.module.number}
+            </span>
+            <span>{t(lesson.module.title, lang)}</span>
+            <span className="mx-1 text-muted-foreground/30">•</span>
+            <span>
+              {lang === 'id' ? 'Pelajaran' : 'Lesson'} {lessonNumberInModule} / {totalInModule}
+            </span>
+          </div>
+        ) : (
+          <div className="mb-3 text-sm text-muted-foreground font-medium">
+            {lang === 'id' ? 'Pelajaran' : 'Lesson'} {categoryLessons.findIndex(l => l.id === lesson.id) + 1} / {totalInCategory}
+          </div>
+        )}
+
+        {/* Line 2: Badges */}
+        <div className="flex items-center gap-2 mb-4 flex-wrap">
           <span className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${badge.bg} ${badge.text}`}>
             {lesson.category}
           </span>
-          <span className="text-xs text-muted-foreground">{lessonNumberInCategory} / {totalInCategory}</span>
           {lesson.isProject && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-600 border border-amber-200">
               <Dices className="w-3 h-3" />
@@ -79,13 +104,32 @@ export default function LessonPage() {
             </span>
           )}
         </div>
+
+        {/* Line 3: Title */}
         <h1 className="text-3xl font-bold text-foreground leading-tight mb-3" data-testid="text-lesson-title">
           {t(lesson.title, lang)}
         </h1>
-        <p className="text-base text-muted-foreground leading-relaxed">
+
+        {/* Line 4: Description */}
+        <p className="text-base text-muted-foreground leading-relaxed mb-6">
           {t(lesson.description, lang)}
         </p>
-        <div className="mt-6 h-px bg-border" />
+
+        {/* Line 5: Progress bar */}
+        <div className="space-y-1.5">
+          <div className="flex justify-between items-center text-xs font-medium text-muted-foreground">
+            <span className="uppercase tracking-wider">{lesson.category} {lang === 'id' ? 'Progres' : 'Progress'}</span>
+            <span>{completedInCategory} / {totalInCategory} {lang === 'id' ? 'pelajaran selesai' : 'lessons completed'}</span>
+          </div>
+          <div className="h-1.5 w-full rounded-full" style={{ backgroundColor: `${badge.accent}22` }}>
+            <div
+              className="h-full rounded-full transition-all duration-700"
+              style={{ width: `${categoryProgress}%`, backgroundColor: badge.accent }}
+            />
+          </div>
+        </div>
+
+        <Separator className="mt-8" />
       </header>
 
       {/* Content */}
@@ -107,6 +151,8 @@ export default function LessonPage() {
                   isCompleted={isCompleted}
                 />
               );
+              case 'key-concepts': return <KeyConceptsRenderer key={block.id} block={block as KeyConceptsBlock} />;
+              case 'challenge': return <ChallengeRenderer key={block.id} block={block as ChallengeBlock} />;
               default: return null;
             }
           })
