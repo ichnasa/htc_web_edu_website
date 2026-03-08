@@ -26,11 +26,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', theme === 'slate');
   }, [theme]);
 
   const setTheme = (t: Theme) => {
     localStorage.setItem(STORAGE_KEY, t);
     document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.classList.toggle('dark', t === 'slate');
     setThemeState(t);
   };
 

@@ -9,7 +9,8 @@ import CodeMirror from '@uiw/react-codemirror';
 import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
 import { javascript } from '@codemirror/lang-javascript';
-import { githubLight } from '@uiw/codemirror-theme-github';
+import { githubLight, githubDark } from '@uiw/codemirror-theme-github';
+import { useTheme } from '@/lib/theme';
 
 const langExtensions = {
   html: [html()],
@@ -43,6 +44,7 @@ export function KeyConceptsRenderer({ block }: { block: KeyConceptsBlock }) {
 
 export function ChallengeRenderer({ block }: { block: ChallengeBlock }) {
   const { lang } = useI18n();
+  const { theme } = useTheme();
   const [showSolution, setShowSolution] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
@@ -119,11 +121,11 @@ export function ChallengeRenderer({ block }: { block: ChallengeBlock }) {
                 <h4 className="text-sm font-semibold text-foreground">
                   {lang === 'id' ? 'Solusi' : 'Solution'}
                 </h4>
-                <div className="rounded-lg border overflow-hidden bg-[#f6f8fa]">
+                <div className="rounded-lg border overflow-hidden">
                   <CodeMirror
                     value={block.solutionCode}
                     height="auto"
-                    theme={githubLight}
+                    theme={theme === 'slate' ? githubDark : githubLight}
                     extensions={langExtensions[block.language]}
                     readOnly={true}
                     basicSetup={{
@@ -238,7 +240,7 @@ export function QuizRenderer({
             {UI.knowledgeCheck[lang]}
           </span>
           {isCompleted && (
-            <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-1 rounded">
+            <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/40 px-2 py-1 rounded">
               <CheckCircle2 className="w-3 h-3" /> {UI.completed[lang]}
             </span>
           )}

@@ -93,13 +93,13 @@ export default function LessonPage() {
             {lesson.category}
           </span>
           {lesson.isProject && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-600 border border-amber-200">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50">
               <Dices className="w-3 h-3" />
               {lang === 'id' ? 'Proyek Akhir' : 'Final Project'}
             </span>
           )}
           {isCompleted && !lesson.isProject && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-600">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
               <Trophy className="w-3 h-3" /> {UI.completed[lang]}
             </span>
           )}
@@ -188,7 +188,7 @@ export default function LessonPage() {
             <ChevronRight className="w-4 h-4 shrink-0" />
           </button>
         ) : (
-          <div className="flex items-center gap-2 px-4 py-3 text-sm font-semibold text-emerald-700 bg-emerald-50 rounded-lg border border-emerald-200 ml-auto">
+          <div className="flex items-center gap-2 px-4 py-3 text-sm font-semibold text-emerald-700 bg-emerald-50 rounded-lg border border-emerald-200 ml-auto dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50">
             <Trophy className="w-4 h-4" />
             {UI.courseComplete[lang]}
           </div>
