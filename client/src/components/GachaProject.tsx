@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Star, ChevronDown, ChevronUp, Lock, Dices, ListChecks, Eye } from 'lucide-react';
+import { Sparkles, Star, ChevronDown, ChevronUp, Lock, Dices, ListChecks, Eye, Code2 } from 'lucide-react';
 import { useI18n, t } from '@/lib/i18n';
 import {
   pullProject,
@@ -10,6 +10,7 @@ import {
   RARITY_CONFIG,
   type ProjectIdea,
 } from '@/data/projects';
+import { FinalProjectEditor } from '@/components/FinalProjectEditor';
 
 const rarityOrder: import('@/data/projects').Rarity[] = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
 
@@ -314,8 +315,35 @@ export function GachaProject({ category }: { category: 'HTML' | 'CSS' | 'JavaScr
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
+            className="space-y-8"
           >
             <ProjectCard project={assignedProject} revealed={true} />
+
+            {/* Workspace section */}
+            <div>
+              <div className="flex items-center gap-2.5 mb-4">
+                <div
+                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: `${RARITY_CONFIG[assignedProject.rarity].color}22`, border: `2px solid ${RARITY_CONFIG[assignedProject.rarity].color}44` }}
+                >
+                  <Code2 className="w-4 h-4" style={{ color: RARITY_CONFIG[assignedProject.rarity].color }} />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-foreground">
+                    {lang === 'id' ? 'Ruang Kerja' : 'My Workspace'}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {lang === 'id'
+                      ? 'Kode kamu tersimpan otomatis di browser. Tekan Ctrl+S atau tombol Simpan.'
+                      : 'Your code is saved in this browser. Press Ctrl+S or click Save.'}
+                  </p>
+                </div>
+              </div>
+              <FinalProjectEditor
+                category={category}
+                accentColor={RARITY_CONFIG[assignedProject.rarity].color}
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
