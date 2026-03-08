@@ -1483,7 +1483,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-final-project',
     topicId: 'css_project',
     category: 'CSS',
-    module: { number: 11, title: { en: 'Projects', id: 'Proyek' } },
+    module: { number: 10, title: { en: 'Projects', id: 'Proyek' } },
     isProject: true,
     title: { en: 'CSS Final Project', id: 'Proyek Akhir CSS' },
     description: {

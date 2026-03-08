@@ -5,7 +5,7 @@ export const CSS_M9_M10_NEW: Lesson[] = [
     id: 'css-variables',
     topicId: 'css_n31',
     category: 'CSS',
-    module: { number: 10, title: { en: 'Modern CSS', id: 'CSS Modern' } },
+    module: { number: 9, title: { en: 'Modern CSS', id: 'CSS Modern' } },
     title: { en: 'CSS Variables', id: 'Variabel CSS' },
     description: {
       en: 'Learn how to use Custom Properties to create maintainable and dynamic styles.',
@@ -68,7 +68,7 @@ export const CSS_M9_M10_NEW: Lesson[] = [
     id: 'css-functions',
     topicId: 'css_n32',
     category: 'CSS',
-    module: { number: 10, title: { en: 'Modern CSS', id: 'CSS Modern' } },
+    module: { number: 9, title: { en: 'Modern CSS', id: 'CSS Modern' } },
     title: { en: 'Modern CSS Functions', id: 'Fungsi CSS Modern' },
     description: {
       en: 'Master powerful functions like calc(), clamp(), and min/max for responsive layouts.',
