@@ -4,7 +4,7 @@ A professional interactive educational platform for learning HTML, CSS, and Java
 
 ## Features
 
-- **33+ bilingual lessons** organized into modules across HTML, CSS, and JavaScript tracks
+- **100+ bilingual lessons** across HTML (14), CSS (41), and JavaScript (51) — organized into a full 11-module CSS course and 13-module JavaScript course
 - **Module-based sidebar** with collapsible module groups, progress per module, and auto-expand for active lesson
 - **Redesigned lesson header** — module breadcrumb, lesson X/Y indicator, category progress bar
 - **New block types**: `key-concepts` (checkmark bullet summary), `challenge` (code task with Show Solution), `mistake` callout variant
@@ -29,7 +29,9 @@ A professional interactive educational platform for learning HTML, CSS, and Java
 ### Key Files
 | File | Purpose |
 |------|---------|
-| `client/src/data/lessons.ts` | All lesson definitions with BiText content and module metadata |
+| `client/src/data/lessons.ts` | Main LESSONS array — imports + spreads all batch files + existing lessons |
+| `client/src/data/css-m1.ts … css-m9-m10.ts` | New CSS lessons (Modules 1–10, ~32 lessons) |
+| `client/src/data/js-m1.ts … js-m12.ts` | New JS lessons (Modules 1–12, ~42 lessons) |
 | `client/src/data/projects.ts` | 15 gacha projects (5 per track) with rarity tiers |
 | `client/src/lib/i18n.ts` | `I18nProvider`, `useI18n()`, `t(BiText, lang)`, `UI` constants |
 | `client/src/lib/theme.ts` | `ThemeProvider`, `useTheme()`, beige/slate themes via `data-theme` |

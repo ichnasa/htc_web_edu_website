@@ -1,4 +1,17 @@
 import type { Lang, BiText } from '@/lib/i18n';
+import { CSS_M1_NEW } from './css-m1';
+import { CSS_M2_NEW } from './css-m2';
+import { CSS_M3_NEW } from './css-m3';
+import { CSS_M4_M5_NEW } from './css-m4-m5';
+import { CSS_M6_M8_NEW } from './css-m6-m8';
+import { CSS_M9_M10_NEW } from './css-m9-m10';
+import { JS_M1_NEW } from './js-m1';
+import { JS_M2_M3_NEW } from './js-m2-m3';
+import { JS_M4_M5_NEW } from './js-m4-m5';
+import { JS_M6_M7_NEW } from './js-m6-m7';
+import { JS_M8_M9_NEW } from './js-m8-m9';
+import { JS_M10_M11_NEW } from './js-m10-m11';
+import { JS_M12_NEW } from './js-m12';
 
 export type BlockType = 'text' | 'callout' | 'editor' | 'quiz' | 'heading' | 'key-concepts' | 'challenge';
 
@@ -687,12 +700,19 @@ export const LESSONS: Lesson[] = [
     ]
   },
 
+  // ─── CSS: New Module 1–10 Lessons ────────────────────────────────────────
+  ...CSS_M1_NEW,
+  ...CSS_M2_NEW,
+  ...CSS_M3_NEW,
+  ...CSS_M4_M5_NEW,
+  ...CSS_M6_M8_NEW,
+  ...CSS_M9_M10_NEW,
   // ─── CSS 1 ────────────────────────────────────────────────────────────────
   {
     id: 'css-selectors',
     topicId: 'css_1',
     category: 'CSS',
-    module: { number: 1, title: { en: 'CSS Basics', id: 'Dasar CSS' } },
+    module: { number: 1, title: { en: 'CSS Fundamentals', id: 'Fundamental CSS' } },
     title: { en: 'Selectors', id: 'Selektor' },
     description: {
       en: 'Target HTML elements with precision using CSS selectors.',
@@ -742,7 +762,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-box-model',
     topicId: 'css_2',
     category: 'CSS',
-    module: { number: 2, title: { en: 'Box Model', id: 'Model Kotak' } },
+    module: { number: 3, title: { en: 'Box Model', id: 'Model Kotak' } },
     title: { en: 'Box Model', id: 'Model Kotak' },
     description: {
       en: 'Understand how every HTML element is a box with margin, border, padding, and content.',
@@ -792,7 +812,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-flexbox',
     topicId: 'css_3',
     category: 'CSS',
-    module: { number: 3, title: { en: 'Layout', id: 'Tata Letak' } },
+    module: { number: 5, title: { en: 'Flexbox', id: 'Flexbox' } },
     title: { en: 'Flexbox', id: 'Flexbox' },
     description: {
       en: 'Build one-dimensional layouts with the powerful Flexbox system.',
@@ -842,7 +862,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-grid',
     topicId: 'css_4',
     category: 'CSS',
-    module: { number: 3, title: { en: 'Layout', id: 'Tata Letak' } },
+    module: { number: 6, title: { en: 'CSS Grid', id: 'CSS Grid' } },
     title: { en: 'CSS Grid', id: 'CSS Grid' },
     description: {
       en: 'Create complex two-dimensional layouts with CSS Grid.',
@@ -892,7 +912,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-colors',
     topicId: 'css_5',
     category: 'CSS',
-    module: { number: 1, title: { en: 'CSS Basics', id: 'Dasar CSS' } },
+    module: { number: 1, title: { en: 'CSS Fundamentals', id: 'Fundamental CSS' } },
     title: { en: 'Colors & Backgrounds', id: 'Warna & Latar Belakang' },
     description: {
       en: 'Apply colors using hex, RGB, HSL, and create beautiful backgrounds.',
@@ -942,7 +962,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-typography',
     topicId: 'css_6',
     category: 'CSS',
-    module: { number: 2, title: { en: 'Box Model', id: 'Model Kotak' } },
+    module: { number: 2, title: { en: 'Typography', id: 'Tipografi' } },
     title: { en: 'Typography', id: 'Tipografi' },
     description: {
       en: 'Control fonts, sizes, spacing, and text styling for readable, beautiful content.',
@@ -992,7 +1012,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-transitions',
     topicId: 'css_7',
     category: 'CSS',
-    module: { number: 3, title: { en: 'Layout', id: 'Tata Letak' } },
+    module: { number: 9, title: { en: 'Animations', id: 'Animasi' } },
     title: { en: 'Transitions & Animations', id: 'Transisi & Animasi' },
     description: {
       en: 'Bring your UI to life with smooth CSS transitions and keyframe animations.',
@@ -1042,7 +1062,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-responsive',
     topicId: 'css_8',
     category: 'CSS',
-    module: { number: 4, title: { en: 'Responsive Design', id: 'Desain Responsif' } },
+    module: { number: 7, title: { en: 'Responsive Design', id: 'Desain Responsif' } },
     title: { en: 'Responsive Design', id: 'Desain Responsif' },
     description: {
       en: 'Make your website look great on any screen size with media queries.',
@@ -1087,12 +1107,20 @@ export const LESSONS: Lesson[] = [
     ]
   },
 
+  // ─── JS: New Module 1–12 Lessons ─────────────────────────────────────────
+  ...JS_M1_NEW,
+  ...JS_M2_M3_NEW,
+  ...JS_M4_M5_NEW,
+  ...JS_M6_M7_NEW,
+  ...JS_M8_M9_NEW,
+  ...JS_M10_M11_NEW,
+  ...JS_M12_NEW,
   // ─── JS 1 ─────────────────────────────────────────────────────────────────
   {
     id: 'js-variables',
     topicId: 'js_1',
     category: 'JavaScript',
-    module: { number: 1, title: { en: 'Fundamentals', id: 'Dasar-dasar' } },
+    module: { number: 1, title: { en: 'JavaScript Basics', id: 'Dasar JavaScript' } },
     title: { en: 'Variables & Types', id: 'Variabel & Tipe Data' },
     description: {
       en: 'Store and work with data using variables and JavaScript\'s core data types.',
@@ -1142,7 +1170,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-functions',
     topicId: 'js_2',
     category: 'JavaScript',
-    module: { number: 1, title: { en: 'Fundamentals', id: 'Dasar-dasar' } },
+    module: { number: 4, title: { en: 'Functions', id: 'Fungsi' } },
     title: { en: 'Functions', id: 'Fungsi' },
     description: {
       en: 'Create reusable blocks of code with functions and arrow functions.',
@@ -1192,7 +1220,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-dom',
     topicId: 'js_3',
     category: 'JavaScript',
-    module: { number: 2, title: { en: 'DOM & Events', id: 'DOM & Event' } },
+    module: { number: 7, title: { en: 'DOM Manipulation', id: 'Manipulasi DOM' } },
     title: { en: 'DOM Manipulation', id: 'Manipulasi DOM' },
     description: {
       en: 'Read and modify HTML elements dynamically using the Document Object Model.',
@@ -1242,7 +1270,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-events',
     topicId: 'js_4',
     category: 'JavaScript',
-    module: { number: 2, title: { en: 'DOM & Events', id: 'DOM & Event' } },
+    module: { number: 8, title: { en: 'Events', id: 'Event' } },
     title: { en: 'Event Listeners', id: 'Event Listener' },
     description: {
       en: 'Respond to user actions like clicks, keypresses, and form submissions.',
@@ -1292,7 +1320,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-arrays',
     topicId: 'js_5',
     category: 'JavaScript',
-    module: { number: 3, title: { en: 'Data & Logic', id: 'Data & Logika' } },
+    module: { number: 5, title: { en: 'Arrays', id: 'Array' } },
     title: { en: 'Arrays & Loops', id: 'Array & Perulangan' },
     description: {
       en: 'Store collections of data and process them efficiently with loops and array methods.',
@@ -1342,7 +1370,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-conditionals',
     topicId: 'js_6',
     category: 'JavaScript',
-    module: { number: 3, title: { en: 'Data & Logic', id: 'Data & Logika' } },
+    module: { number: 2, title: { en: 'Control Flow', id: 'Alur Kontrol' } },
     title: { en: 'Conditionals', id: 'Kondisional' },
     description: {
       en: 'Control program flow with if/else statements and logical operators.',
@@ -1392,7 +1420,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-fetch',
     topicId: 'js_7',
     category: 'JavaScript',
-    module: { number: 4, title: { en: 'Advanced JS', id: 'JS Lanjutan' } },
+    module: { number: 10, title: { en: 'Asynchronous JavaScript', id: 'JavaScript Asinkron' } },
     title: { en: 'Fetch & Promises', id: 'Fetch & Promise' },
     description: {
       en: 'Load data from APIs asynchronously using the Fetch API and async/await.',
@@ -1442,7 +1470,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-es6',
     topicId: 'js_8',
     category: 'JavaScript',
-    module: { number: 4, title: { en: 'Advanced JS', id: 'JS Lanjutan' } },
+    module: { number: 12, title: { en: 'Modern JavaScript', id: 'JavaScript Modern' } },
     title: { en: 'ES6 Features', id: 'Fitur ES6' },
     description: {
       en: 'Write modern, cleaner JavaScript using ES6+ features like destructuring, spread, and modules.',
@@ -1505,7 +1533,7 @@ export const LESSONS: Lesson[] = [
     id: 'css-final-project',
     topicId: 'css_project',
     category: 'CSS',
-    module: { number: 5, title: { en: 'Final Project', id: 'Proyek Akhir' } },
+    module: { number: 11, title: { en: 'Projects', id: 'Proyek' } },
     isProject: true,
     title: { en: 'CSS Final Project', id: 'Proyek Akhir CSS' },
     description: {
@@ -1520,7 +1548,7 @@ export const LESSONS: Lesson[] = [
     id: 'js-final-project',
     topicId: 'js_project',
     category: 'JavaScript',
-    module: { number: 5, title: { en: 'Final Project', id: 'Proyek Akhir' } },
+    module: { number: 13, title: { en: 'Projects', id: 'Proyek' } },
     isProject: true,
     title: { en: 'JavaScript Final Project', id: 'Proyek Akhir JavaScript' },
     description: {
