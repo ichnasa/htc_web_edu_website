@@ -1,21 +1,22 @@
 import React, { useEffect } from 'react';
 import { useRoute, useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
 import { LESSONS } from '@/data/lessons';
 import { useProgress } from '@/hooks/use-progress';
 import { TextRenderer, HeadingRenderer, CalloutRenderer, QuizRenderer } from '@/components/Blocks';
 import { LiveEditor } from '@/components/LiveEditor';
+import { useI18n, UI, t } from '@/lib/i18n';
 
 export default function LessonPage() {
   const [, params] = useRoute('/lesson/:id');
   const [, setLocation] = useLocation();
+  const { lang } = useI18n();
   const progressQuery = useProgress();
-  
+
   const lessonIndex = LESSONS.findIndex(l => l.id === params?.id);
   const lesson = LESSONS[lessonIndex];
 
-  // Scroll to top on route change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [params?.id]);
@@ -23,13 +24,12 @@ export default function LessonPage() {
   if (!lesson) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <h1 className="text-2xl font-bold mb-2">Lesson not found</h1>
-        <p className="text-muted-foreground mb-6">This lesson might have been moved or deleted.</p>
-        <button 
+        <h1 className="text-2xl font-bold mb-2">{UI.lessonNotFound[lang]}</h1>
+        <button
           onClick={() => setLocation('/')}
-          className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium"
+          className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium"
         >
-          Return Home
+          {UI.returnHome[lang]}
         </button>
       </div>
     );
@@ -41,87 +41,98 @@ export default function LessonPage() {
   const isCompleted = completedIds.has(lesson.topicId);
 
   const badgeColors = {
-    HTML: 'bg-accent-html/10 text-[#e44d26]',
-    CSS: 'bg-accent-css/10 text-[#264de4]',
-    JavaScript: 'bg-accent-js/10 text-[#997a00]',
+    HTML: { bg: 'bg-[#e44d26]/10', text: 'text-[#e44d26]' },
+    CSS: { bg: 'bg-[#264de4]/10', text: 'text-[#264de4]' },
+    JavaScript: { bg: 'bg-[#c9a000]/10', text: 'text-[#997a00]' },
   };
+  const badge = badgeColors[lesson.category];
+
+  const lessonNumberInCategory = LESSONS.filter(l => l.category === lesson.category).findIndex(l => l.id === lesson.id) + 1;
+  const totalInCategory = LESSONS.filter(l => l.category === lesson.category).length;
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 10 }}
+    <motion.div
+      key={lesson.id}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.25 }}
       className="max-w-[720px] mx-auto pb-24"
     >
-      {/* Lesson Header */}
-      <header className="mb-10">
-        <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-widest mb-4 ${badgeColors[lesson.category]}`}>
-          {lesson.category}
-        </span>
-        <h1 className="text-4xl font-bold text-foreground leading-tight mb-4">
-          {lesson.title}
+      {/* Header */}
+      <header className="mb-8">
+        <div className="flex items-center gap-2 mb-3 flex-wrap">
+          <span className={`inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${badge.bg} ${badge.text}`}>
+            {lesson.category}
+          </span>
+          <span className="text-xs text-muted-foreground">{lessonNumberInCategory} / {totalInCategory}</span>
+          {isCompleted && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-600">
+              <Trophy className="w-3 h-3" /> {UI.completed[lang]}
+            </span>
+          )}
+        </div>
+        <h1 className="text-3xl font-bold text-foreground leading-tight mb-3" data-testid="text-lesson-title">
+          {t(lesson.title, lang)}
         </h1>
-        <p className="text-lg text-muted-foreground">
-          {lesson.description}
+        <p className="text-base text-muted-foreground leading-relaxed">
+          {t(lesson.description, lang)}
         </p>
+        <div className="mt-6 h-px bg-border" />
       </header>
 
-      {/* Render Blocks */}
-      <article className="prose prose-slate max-w-none">
+      {/* Lesson Content */}
+      <article>
         {lesson.blocks.map(block => {
           switch (block.type) {
-            case 'text':
-              return <TextRenderer key={block.id} block={block} />;
-            case 'heading':
-              return <HeadingRenderer key={block.id} block={block} />;
-            case 'callout':
-              return <CalloutRenderer key={block.id} block={block} />;
-            case 'editor':
-              return <LiveEditor key={block.id} block={block} />;
-            case 'quiz':
-              return <QuizRenderer 
-                        key={block.id} 
-                        block={block} 
-                        topicId={lesson.topicId}
-                        isCompleted={isCompleted} 
-                      />;
-            default:
-              return null;
+            case 'text': return <TextRenderer key={block.id} block={block} />;
+            case 'heading': return <HeadingRenderer key={block.id} block={block} />;
+            case 'callout': return <CalloutRenderer key={block.id} block={block} />;
+            case 'editor': return <LiveEditor key={block.id} block={block} />;
+            case 'quiz': return (
+              <QuizRenderer
+                key={block.id}
+                block={block}
+                topicId={lesson.topicId}
+                isCompleted={isCompleted}
+              />
+            );
+            default: return null;
           }
         })}
       </article>
 
-      {/* Navigation Footer */}
-      <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row gap-4 justify-between items-center">
+      {/* Navigation */}
+      <div className="mt-14 pt-6 border-t border-border flex flex-col sm:flex-row gap-3 justify-between items-stretch">
         {prevLesson ? (
-          <button 
+          <button
             onClick={() => setLocation(`/lesson/${prevLesson.id}`)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors w-full sm:w-auto justify-center"
+            data-testid="button-prev-lesson"
+            className="flex items-center gap-2 px-4 py-3 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors sm:w-auto border border-border"
           >
-            <ChevronLeft className="w-4 h-4" />
-            <div className="text-left hidden sm:block">
-              <div className="text-xs uppercase tracking-wider text-muted-foreground/70">Previous</div>
-              <div className="font-medium text-sm">{prevLesson.title}</div>
+            <ChevronLeft className="w-4 h-4 shrink-0" />
+            <div className="text-left">
+              <div className="text-xs uppercase tracking-wider text-muted-foreground/70 mb-0.5">{UI.previous[lang]}</div>
+              <div className="font-medium text-sm">{t(prevLesson.title, lang)}</div>
             </div>
-            <span className="sm:hidden font-medium">Previous Lesson</span>
           </button>
-        ) : <div className="hidden sm:block" />}
-        
+        ) : <div />}
+
         {nextLesson ? (
-          <button 
+          <button
             onClick={() => setLocation(`/lesson/${nextLesson.id}`)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors w-full sm:w-auto justify-center"
+            data-testid="button-next-lesson"
+            className="flex items-center gap-2 px-4 py-3 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors sm:w-auto border border-border ml-auto"
           >
-            <span className="sm:hidden font-medium">Next Lesson</span>
-            <div className="text-right hidden sm:block">
-              <div className="text-xs uppercase tracking-wider text-muted-foreground/70">Next</div>
-              <div className="font-medium text-sm">{nextLesson.title}</div>
+            <div className="text-right">
+              <div className="text-xs uppercase tracking-wider text-muted-foreground/70 mb-0.5">{UI.next[lang]}</div>
+              <div className="font-medium text-sm">{t(nextLesson.title, lang)}</div>
             </div>
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4 shrink-0" />
           </button>
         ) : (
-          <div className="px-4 py-2 text-sm font-medium text-emerald-600 bg-emerald-50 rounded-lg w-full sm:w-auto text-center border border-emerald-100">
-            🎉 Course Complete!
+          <div className="flex items-center gap-2 px-4 py-3 text-sm font-semibold text-emerald-700 bg-emerald-50 rounded-lg border border-emerald-200 ml-auto">
+            <Trophy className="w-4 h-4" />
+            {UI.courseComplete[lang]}
           </div>
         )}
       </div>

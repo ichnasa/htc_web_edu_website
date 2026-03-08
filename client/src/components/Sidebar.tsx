@@ -1,100 +1,144 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Zap, ChevronRight, Check, Menu, X } from 'lucide-react';
+import { Zap, ChevronRight, Check, X, Globe, ChevronDown } from 'lucide-react';
 import { LESSONS } from '@/data/lessons';
 import { useProgress } from '@/hooks/use-progress';
+import { useI18n, UI, t } from '@/lib/i18n';
 
-// Group lessons by category
 const CATEGORIES = ['HTML', 'CSS', 'JavaScript'] as const;
+
+const categoryColors = {
+  HTML: { dot: '#e44d26', label: { en: 'HTML', id: 'HTML' } },
+  CSS: { dot: '#264de4', label: { en: 'CSS', id: 'CSS' } },
+  JavaScript: { dot: '#c9a000', label: { en: 'JavaScript', id: 'JavaScript' } },
+};
 
 export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [location] = useLocation();
+  const { lang, setLang } = useI18n();
   const progressQuery = useProgress();
-  
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+
   const completedIds = new Set(progressQuery.data?.map(p => p.topicId) || []);
   const totalLessons = LESSONS.length;
   const completedCount = completedIds.size;
   const progressPercent = totalLessons === 0 ? 0 : Math.round((completedCount / totalLessons) * 100);
 
+  const toggleCategory = (cat: string) => {
+    setCollapsed(prev => ({ ...prev, [cat]: !prev[cat] }));
+  };
+
   return (
     <>
-      {/* Mobile overlay */}
       {isOpen && (
-        <div 
-          className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 lg:hidden"
-          onClick={onClose}
-        />
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 lg:hidden" onClick={onClose} />
       )}
 
-      {/* Sidebar */}
       <aside className={`
         fixed top-0 left-0 bottom-0 w-64 bg-secondary border-r border-border z-50 flex flex-col transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
+        {/* Logo */}
         <div className="h-14 flex items-center justify-between px-4 border-b border-border/50">
-          <Link href="/" className="flex items-center gap-2 font-bold text-foreground hover:opacity-80 transition-opacity">
-            <Zap className="w-5 h-5 text-accent-html" fill="currentColor" />
+          <Link href="/" className="flex items-center gap-2 font-bold text-foreground" onClick={() => { if (window.innerWidth < 1024) onClose(); }}>
+            <Zap className="w-4 h-4 text-[#e44d26]" fill="currentColor" />
             WebDevLearn
           </Link>
-          <button onClick={onClose} className="lg:hidden p-1 text-muted-foreground hover:bg-black/5 rounded">
-            <X className="w-5 h-5" />
+          <button onClick={onClose} className="lg:hidden p-1 text-muted-foreground rounded" data-testid="button-close-sidebar">
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto notion-scroll py-4 px-3 space-y-6">
+        {/* Lesson List */}
+        <div className="flex-1 overflow-y-auto py-3 px-2 space-y-1">
           {CATEGORIES.map(category => {
             const categoryLessons = LESSONS.filter(l => l.category === category);
             if (categoryLessons.length === 0) return null;
+            const isCollapsed = collapsed[category];
+            const completedInCat = categoryLessons.filter(l => completedIds.has(l.topicId)).length;
 
             return (
               <div key={category}>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 px-2">
-                  {category}
-                </h3>
-                <div className="space-y-0.5">
-                  {categoryLessons.map(lesson => {
-                    const isActive = location === `/lesson/${lesson.id}`;
-                    const isCompleted = completedIds.has(lesson.topicId);
+                <button
+                  onClick={() => toggleCategory(category)}
+                  data-testid={`button-category-${category}`}
+                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md group"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: categoryColors[category].dot }} />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-foreground">{category}</span>
+                    <span className="text-xs text-muted-foreground ml-1">{completedInCat}/{categoryLessons.length}</span>
+                  </div>
+                  <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform ${isCollapsed ? '-rotate-90' : ''}`} />
+                </button>
 
-                    return (
-                      <Link 
-                        key={lesson.id} 
-                        href={`/lesson/${lesson.id}`}
-                        onClick={() => {
-                          if (window.innerWidth < 1024) onClose();
-                        }}
-                        className={`
-                          group flex items-center justify-between px-2 py-1.5 rounded-md text-sm font-medium transition-all
-                          ${isActive ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:bg-black/5 hover:text-foreground'}
-                        `}
-                      >
-                        <div className="flex items-center gap-2 truncate">
-                          <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${isActive ? 'text-primary' : 'text-transparent group-hover:text-muted-foreground'}`} />
-                          <span className="truncate">{lesson.title}</span>
-                        </div>
-                        {isCompleted && (
-                          <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                        )}
-                      </Link>
-                    );
-                  })}
-                </div>
+                {!isCollapsed && (
+                  <div className="space-y-0.5 mt-0.5 ml-1">
+                    {categoryLessons.map(lesson => {
+                      const isActive = location === `/lesson/${lesson.id}`;
+                      const isCompleted = completedIds.has(lesson.topicId);
+                      return (
+                        <Link
+                          key={lesson.id}
+                          href={`/lesson/${lesson.id}`}
+                          onClick={() => { if (window.innerWidth < 1024) onClose(); }}
+                          data-testid={`link-lesson-${lesson.id}`}
+                          className={`
+                            group flex items-center justify-between px-2 py-1.5 rounded-md text-sm transition-all
+                            ${isActive
+                              ? 'bg-background shadow-sm text-foreground font-semibold'
+                              : 'text-muted-foreground font-normal'}
+                          `}
+                          style={isActive ? { borderLeft: `2px solid ${categoryColors[category].dot}`, paddingLeft: '6px' } : {}}
+                        >
+                          <div className="flex items-center gap-2 truncate min-w-0">
+                            <ChevronRight className={`w-3 h-3 shrink-0 transition-transform ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'}`} style={isActive ? { color: categoryColors[category].dot } : {}} />
+                            <span className="truncate">{t(lesson.title, lang)}</span>
+                          </div>
+                          {isCompleted && <Check className="w-3 h-3 text-emerald-500 shrink-0 ml-1" />}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
 
-        {/* Progress Footer */}
-        <div className="p-4 border-t border-border/50 bg-secondary/80 backdrop-blur-md">
-          <div className="flex justify-between items-center text-xs font-medium mb-2">
-            <span className="text-muted-foreground">Your Progress</span>
-            <span className="text-foreground">{completedCount} / {totalLessons}</span>
+        {/* Footer */}
+        <div className="p-4 border-t border-border/50 bg-secondary/80 space-y-3">
+          {/* Progress */}
+          <div>
+            <div className="flex justify-between items-center text-xs font-medium mb-1.5">
+              <span className="text-muted-foreground">{UI.yourProgress[lang]}</span>
+              <span className="text-foreground">{completedCount} / {totalLessons}</span>
+            </div>
+            <div className="h-1.5 w-full bg-border rounded-full overflow-hidden">
+              <div className="h-full bg-primary transition-all duration-700" style={{ width: `${progressPercent}%` }} />
+            </div>
           </div>
-          <div className="h-1.5 w-full bg-border rounded-full overflow-hidden">
-            <div 
-              className="h-full bg-primary transition-all duration-1000 ease-out"
-              style={{ width: `${progressPercent}%` }}
-            />
+
+          {/* Language Toggle */}
+          <div className="flex items-center gap-2">
+            <Globe className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+            <span className="text-xs text-muted-foreground">{UI.language[lang]}:</span>
+            <div className="flex ml-auto rounded-md overflow-hidden border border-border">
+              <button
+                onClick={() => setLang('en')}
+                data-testid="button-lang-en"
+                className={`px-2.5 py-1 text-xs font-medium transition-colors ${lang === 'en' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => setLang('id')}
+                data-testid="button-lang-id"
+                className={`px-2.5 py-1 text-xs font-medium transition-colors ${lang === 'id' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
+              >
+                ID
+              </button>
+            </div>
           </div>
         </div>
       </aside>
