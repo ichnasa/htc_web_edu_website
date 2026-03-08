@@ -1,0 +1,244 @@
+You are improving my coding education website.
+
+The website teaches HTML, CSS, and JavaScript. It already has lesson pages with explanations, a tip box, and a live code editor preview.
+
+Your task is to redesign and improve the platform to make it look like a professional interactive coding learning website.
+
+Focus on improving:
+• learning experience
+• visual design
+• engagement
+• lesson navigation
+• course structure
+
+---
+
+1. LESSON PAGE IMPROVEMENTS
+
+Redesign the lesson page layout to include:
+
+Lesson Header
+
+* Course label (HTML)
+* Lesson progress indicator (example: Lesson 2 / 40)
+* Lesson title
+* Short lesson description
+* Course progress bar
+
+Example structure:
+
+HTML • Lesson 2 / 40
+Headings & Text
+Structure your content clearly with headings, paragraphs, bold, and italic text.
+
+[Progress bar]
+
+---
+
+2. LESSON CONTENT STRUCTURE
+
+Every lesson should follow this format:
+
+Key Concepts
+Short bullet list summarizing the lesson.
+
+Explanation
+Clear readable explanation text.
+
+Tip Box
+Highlighted box for best practices.
+
+Common Mistakes
+Show incorrect examples beginners often make.
+
+Code Example
+Display example code.
+
+Interactive Playground
+Editable code with live preview.
+
+Challenge
+Short task where the learner must apply the concept.
+
+Show Solution Button
+
+---
+
+3. INTERACTIVE CODE PLAYGROUND
+
+Create a modern code playground.
+
+Layout:
+Left side
+Code editor with syntax highlighting.
+
+Right side
+Live preview rendering the HTML.
+
+Add buttons:
+Run
+Reset
+Copy Code
+
+Add label above editor:
+"Try it Yourself"
+
+The preview should update live.
+
+---
+
+4. VISUAL DESIGN IMPROVEMENTS
+
+Improve the UI with modern design.
+
+Use:
+• card based layout
+• soft shadows
+• rounded corners
+• consistent spacing
+• readable typography
+
+Improve section hierarchy with larger headings.
+
+Use highlight boxes for:
+• tips
+• warnings
+• examples
+
+---
+
+5. COURSE SIDEBAR NAVIGATION
+
+Add a sidebar showing all lessons in the course.
+
+Example:
+
+HTML Course
+
+1 Introduction
+2 How Websites Work
+3 First HTML Page
+4 Document Structure
+5 Headings & Text
+6 Links
+7 Images
+8 Lists
+9 Tables
+10 Forms
+...
+
+Highlight the current lesson.
+
+Completed lessons should show a checkmark.
+
+---
+
+6. LEARNING ENGAGEMENT FEATURES
+
+Add engagement systems that motivate learners.
+
+Progress Tracking
+Show course completion percentage.
+
+Lesson Completion
+Show checkmarks when lessons are finished.
+
+Achievements / Badges
+Example badges:
+
+First Lesson Completed
+HTML Basics Finished
+First Mini Project
+
+Challenge Exercises
+Each lesson should end with a small coding challenge.
+
+---
+
+7. FULL HTML COURSE STRUCTURE
+
+Design the HTML course with the following lessons:
+
+MODULE 1 – INTRODUCTION
+1 What is HTML
+2 How Websites Work
+3 Your First HTML Page
+4 HTML Document Structure
+
+MODULE 2 – TEXT CONTENT
+5 Headings
+6 Paragraphs
+7 Bold and Italic Text
+8 Line Breaks and Horizontal Rules
+9 Semantic Text Elements
+
+MODULE 3 – LINKS
+10 Creating Links
+11 Opening Links in New Tabs
+12 Internal Page Links
+13 Anchor Links
+
+MODULE 4 – IMAGES AND MEDIA
+14 Images
+15 Image Attributes
+16 Responsive Images
+17 Video
+18 Audio
+
+MODULE 5 – LISTS
+19 Ordered Lists
+20 Unordered Lists
+21 Nested Lists
+22 Description Lists
+
+MODULE 6 – PAGE STRUCTURE
+23 Div Elements
+24 Semantic Layout Tags
+25 Header and Footer
+26 Section and Article
+
+MODULE 7 – TABLES
+27 Basic Tables
+28 Table Headers
+29 Table Structure
+
+MODULE 8 – FORMS
+30 Form Basics
+31 Input Types
+32 Labels
+33 Form Validation
+
+MODULE 9 – BEST PRACTICES
+34 Accessibility Basics
+35 Alt Attributes
+36 Proper Heading Structure
+37 Semantic HTML
+
+MODULE 10 – MINI PROJECTS
+38 Personal Profile Page
+39 Blog Page
+40 Portfolio Homepage
+
+---
+
+8. TECHNICAL REQUIREMENTS
+
+Use:
+HTML
+CSS
+JavaScript
+
+CSS should use:
+Flexbox or Grid
+CSS variables
+Responsive design
+
+The website should be mobile friendly.
+
+---
+
+Return:
+• improved layout
+• clean code structure
+• reusable components
+• modern styling
