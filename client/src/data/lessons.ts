@@ -41,6 +41,7 @@ export interface Lesson {
   title: BiText;
   description: BiText;
   blocks: LessonBlock[];
+  isProject?: boolean;
 }
 
 export const LESSONS: Lesson[] = [
@@ -1217,7 +1218,48 @@ export const LESSONS: Lesson[] = [
         }
       }
     ]
-  }
+  },
+  // ─── HTML Final Project ───────────────────────────────────────────────────
+  {
+    id: 'html-final-project',
+    topicId: 'html_project',
+    category: 'HTML',
+    isProject: true,
+    title: { en: 'HTML Final Project', id: 'Proyek Akhir HTML' },
+    description: {
+      en: 'You\'ve learned all 8 HTML lessons. Now it\'s time to put your skills to the test. Pull your assigned project challenge!',
+      id: 'Kamu telah mempelajari semua 8 pelajaran HTML. Sekarang saatnya menguji kemampuanmu. Tarik tantangan proyekmu!'
+    },
+    blocks: [],
+  },
+
+  // ─── CSS Final Project ────────────────────────────────────────────────────
+  {
+    id: 'css-final-project',
+    topicId: 'css_project',
+    category: 'CSS',
+    isProject: true,
+    title: { en: 'CSS Final Project', id: 'Proyek Akhir CSS' },
+    description: {
+      en: 'You\'ve learned all 8 CSS lessons. Now it\'s time to style something real. Pull your assigned project challenge!',
+      id: 'Kamu telah mempelajari semua 8 pelajaran CSS. Sekarang saatnya menata sesuatu yang nyata. Tarik tantangan proyekmu!'
+    },
+    blocks: [],
+  },
+
+  // ─── JavaScript Final Project ─────────────────────────────────────────────
+  {
+    id: 'js-final-project',
+    topicId: 'js_project',
+    category: 'JavaScript',
+    isProject: true,
+    title: { en: 'JavaScript Final Project', id: 'Proyek Akhir JavaScript' },
+    description: {
+      en: 'You\'ve learned all 8 JavaScript lessons. Now it\'s time to build something interactive. Pull your assigned project challenge!',
+      id: 'Kamu telah mempelajari semua 8 pelajaran JavaScript. Sekarang saatnya membangun sesuatu yang interaktif. Tarik tantangan proyekmu!'
+    },
+    blocks: [],
+  },
 ];
 
 export function getLessonTitle(lesson: Lesson, lang: Lang): string {

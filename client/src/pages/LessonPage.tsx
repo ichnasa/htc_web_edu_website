@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 import { useRoute, useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Trophy, Dices } from 'lucide-react';
 import { LESSONS } from '@/data/lessons';
 import { useProgress } from '@/hooks/use-progress';
 import { TextRenderer, HeadingRenderer, CalloutRenderer, QuizRenderer } from '@/components/Blocks';
 import { LiveEditor } from '@/components/LiveEditor';
+import { GachaProject } from '@/components/GachaProject';
 import { useI18n, UI, t } from '@/lib/i18n';
 
 export default function LessonPage() {
@@ -47,8 +48,9 @@ export default function LessonPage() {
   };
   const badge = badgeColors[lesson.category];
 
-  const lessonNumberInCategory = LESSONS.filter(l => l.category === lesson.category).findIndex(l => l.id === lesson.id) + 1;
-  const totalInCategory = LESSONS.filter(l => l.category === lesson.category).length;
+  const categoryLessons = LESSONS.filter(l => l.category === lesson.category);
+  const lessonNumberInCategory = categoryLessons.findIndex(l => l.id === lesson.id) + 1;
+  const totalInCategory = categoryLessons.length;
 
   return (
     <motion.div
@@ -65,7 +67,13 @@ export default function LessonPage() {
             {lesson.category}
           </span>
           <span className="text-xs text-muted-foreground">{lessonNumberInCategory} / {totalInCategory}</span>
-          {isCompleted && (
+          {lesson.isProject && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-600 border border-amber-200">
+              <Dices className="w-3 h-3" />
+              {lang === 'id' ? 'Proyek Akhir' : 'Final Project'}
+            </span>
+          )}
+          {isCompleted && !lesson.isProject && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-600">
               <Trophy className="w-3 h-3" /> {UI.completed[lang]}
             </span>
@@ -80,25 +88,29 @@ export default function LessonPage() {
         <div className="mt-6 h-px bg-border" />
       </header>
 
-      {/* Lesson Content */}
+      {/* Content */}
       <article>
-        {lesson.blocks.map(block => {
-          switch (block.type) {
-            case 'text': return <TextRenderer key={block.id} block={block} />;
-            case 'heading': return <HeadingRenderer key={block.id} block={block} />;
-            case 'callout': return <CalloutRenderer key={block.id} block={block} />;
-            case 'editor': return <LiveEditor key={block.id} block={block} />;
-            case 'quiz': return (
-              <QuizRenderer
-                key={block.id}
-                block={block}
-                topicId={lesson.topicId}
-                isCompleted={isCompleted}
-              />
-            );
-            default: return null;
-          }
-        })}
+        {lesson.isProject ? (
+          <GachaProject category={lesson.category} />
+        ) : (
+          lesson.blocks.map(block => {
+            switch (block.type) {
+              case 'text': return <TextRenderer key={block.id} block={block} />;
+              case 'heading': return <HeadingRenderer key={block.id} block={block} />;
+              case 'callout': return <CalloutRenderer key={block.id} block={block} />;
+              case 'editor': return <LiveEditor key={block.id} block={block} />;
+              case 'quiz': return (
+                <QuizRenderer
+                  key={block.id}
+                  block={block}
+                  topicId={lesson.topicId}
+                  isCompleted={isCompleted}
+                />
+              );
+              default: return null;
+            }
+          })
+        )}
       </article>
 
       {/* Navigation */}
