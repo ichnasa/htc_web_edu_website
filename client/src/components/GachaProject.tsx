@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Star, ChevronDown, ChevronUp, Lock, Dices } from 'lucide-react';
+import { Sparkles, Star, ChevronDown, ChevronUp, Lock, Dices, ListChecks, Eye } from 'lucide-react';
 import { useI18n, t } from '@/lib/i18n';
 import {
   pullProject,
@@ -29,20 +29,44 @@ function Stars({ count, color }: { count: number; color: string }) {
   );
 }
 
+function ExamplePreview({ html }: { html: string }) {
+  return (
+    <div className="rounded-xl overflow-hidden border border-border" data-testid="example-preview">
+      <div className="flex items-center gap-2 px-3 py-2 bg-secondary border-b border-border">
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+          <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+        </div>
+        <span className="text-xs text-muted-foreground font-mono">result-example.html</span>
+      </div>
+      <iframe
+        srcDoc={html}
+        className="w-full border-0 bg-white"
+        style={{ height: '340px' }}
+        title="Project example preview"
+        sandbox="allow-scripts"
+      />
+    </div>
+  );
+}
+
 function ProjectCard({ project, revealed }: { project: ProjectIdea; revealed: boolean }) {
   const { lang } = useI18n();
-  const [expanded, setExpanded] = useState(false);
+  const [activeTab, setActiveTab] = useState<'requirements' | 'example'>('requirements');
+  const [open, setOpen] = useState(false);
   const cfg = RARITY_CONFIG[project.rarity];
 
   return (
     <motion.div
-      initial={revealed ? { scale: 0.85, opacity: 0, rotateY: 90 } : false}
+      initial={revealed ? { scale: 0.88, opacity: 0, rotateY: 90 } : false}
       animate={{ scale: 1, opacity: 1, rotateY: 0 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
       className={`rounded-2xl border-2 overflow-hidden ${cfg.bg} ${cfg.border} ${cfg.glow}`}
       data-testid="project-card"
     >
       <div className="p-6">
+        {/* Title row */}
         <div className="flex items-start justify-between gap-3 mb-3">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -61,49 +85,100 @@ function ProjectCard({ project, revealed }: { project: ProjectIdea; revealed: bo
           </div>
         </div>
 
-        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+        {/* Tagline */}
+        <p className="text-sm text-muted-foreground leading-relaxed mb-5">
           {t(project.tagline, lang)}
         </p>
 
+        {/* Expand toggle */}
         <button
-          onClick={() => setExpanded(e => !e)}
+          onClick={() => setOpen(o => !o)}
           data-testid="button-toggle-steps"
           className="w-full flex items-center justify-between px-4 py-2.5 rounded-lg bg-background/60 hover:bg-background transition-colors border border-border text-sm font-medium"
         >
-          <span>{lang === 'id' ? 'Lihat Instruksi Tingkat Tinggi' : 'View High-Level Instructions'}</span>
-          {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          <span className="text-foreground">
+            {open
+              ? (lang === 'id' ? 'Sembunyikan detail' : 'Hide details')
+              : (lang === 'id' ? 'Lihat detail proyek' : 'View project details')}
+          </span>
+          {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
 
+        {/* Expanded panel */}
         <AnimatePresence>
-          {expanded && (
-            <motion.ol
+          {open && (
+            <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden mt-4 space-y-3"
+              className="overflow-hidden"
             >
-              {project.steps.map((step, i) => (
-                <li key={i} className="flex gap-3 text-sm">
-                  <span
-                    className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                    style={{ backgroundColor: cfg.color }}
-                  >
-                    {i + 1}
-                  </span>
-                  <span className="text-muted-foreground leading-relaxed pt-0.5">{t(step, lang)}</span>
-                </li>
-              ))}
-            </motion.ol>
+              {/* Tabs */}
+              <div className="flex gap-2 mt-4 mb-4">
+                <button
+                  onClick={() => setActiveTab('requirements')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    activeTab === 'requirements'
+                      ? 'text-white'
+                      : 'text-muted-foreground bg-background/40 hover:bg-background/60'
+                  }`}
+                  style={activeTab === 'requirements' ? { backgroundColor: cfg.color } : {}}
+                >
+                  <ListChecks className="w-3.5 h-3.5" />
+                  {lang === 'id' ? 'Yang Harus Dibuat' : 'What to Build'}
+                </button>
+                <button
+                  onClick={() => setActiveTab('example')}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    activeTab === 'example'
+                      ? 'text-white'
+                      : 'text-muted-foreground bg-background/40 hover:bg-background/60'
+                  }`}
+                  style={activeTab === 'example' ? { backgroundColor: cfg.color } : {}}
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  {lang === 'id' ? 'Contoh Hasil' : 'Result Example'}
+                </button>
+              </div>
+
+              {activeTab === 'requirements' && (
+                <ol className="space-y-3">
+                  {project.requirements.map((req, i) => (
+                    <li key={i} className="flex gap-3 text-sm">
+                      <span
+                        className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white"
+                        style={{ backgroundColor: cfg.color }}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="text-muted-foreground leading-relaxed pt-0.5">{t(req, lang)}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {activeTab === 'example' && (
+                <div>
+                  <p className="text-xs text-muted-foreground mb-3">
+                    {lang === 'id'
+                      ? 'Ini adalah contoh tampilan akhir proyekmu. Milikmu tidak harus terlihat persis sama — jadikan sebagai milikmu sendiri!'
+                      : "This is an example of what your finished project could look like. Yours doesn't have to match exactly — make it your own!"}
+                  </p>
+                  <ExamplePreview html={project.exampleHtml} />
+                </div>
+              )}
+            </motion.div>
           )}
         </AnimatePresence>
       </div>
 
+      {/* Locked footer */}
       <div
         className="px-6 py-3 border-t flex items-center gap-2"
         style={{ borderColor: `${cfg.color}33`, backgroundColor: `${cfg.color}11` }}
       >
-        <Lock className="w-3.5 h-3.5" style={{ color: cfg.color }} />
+        <Lock className="w-3.5 h-3.5 shrink-0" style={{ color: cfg.color }} />
         <span className="text-xs font-medium" style={{ color: cfg.color }}>
           {lang === 'id' ? 'Proyekmu sudah terkunci — tidak ada reroll!' : 'Your project is locked — no rerolls!'}
         </span>
