@@ -265,9 +265,9 @@ export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
               >
                 <span
                   className="w-2.5 h-2.5 rounded-full border border-border/50 shrink-0"
-                  style={{ background: '#b0bac8' }}
+                  style={{ background: '#1c1f26' }}
                 />
-                Slate
+                Dark
               </button>
             </div>
           </div>

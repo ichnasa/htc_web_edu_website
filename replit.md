@@ -10,10 +10,10 @@ A professional interactive educational platform for learning HTML, CSS, and Java
 - **New block types**: `key-concepts` (checkmark bullet summary), `challenge` (code task with Show Solution), `mistake` callout variant
 - **Live CodeMirror editors** — height toggle, fullscreen, auto-run vs manual-run, font size controls, external JS console via postMessage
 - **Final Project workspace** — multi-tab HTML/CSS/JS editor with live preview, auto-save to localStorage (Ctrl+S), fullscreen
-- **Gacha Final Projects** — one pull per track (HTML/CSS/JS), no reroll, project assignment with visual preview
+- **Gacha Final Projects** — one pull per track (HTML/CSS/JS), **2 rerolls** allowed, project locks after all rerolls used
 - **Achievements/Badges** — 9 badges unlocked by progress, shown on home page
 - **Quiz blocks** — mark lesson complete on correct answer
-- **Two themes** — Beige (warm parchment) and Slate (cool blue-grey), persisted in localStorage
+- **Two themes** — Beige (warm parchment) and Dark (dark gray), persisted in localStorage
 - **Language toggle** — EN / Indonesian, persisted in localStorage
 - **All progress stored in localStorage** — no database needed for learning progress
 

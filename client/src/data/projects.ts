@@ -1117,6 +1117,8 @@ export function pullProject(category: 'HTML' | 'CSS' | 'JavaScript'): ProjectIde
 }
 
 const GACHA_STORAGE_PREFIX = 'webdevlearn_gacha_';
+const GACHA_REROLLS_PREFIX = 'webdevlearn_gacha_rerolls_';
+export const MAX_REROLLS = 2;
 
 export function getSavedProject(category: string): ProjectIdea | null {
   try {
@@ -1132,4 +1134,17 @@ export function getSavedProject(category: string): ProjectIdea | null {
 
 export function saveProject(category: string, project: ProjectIdea) {
   localStorage.setItem(GACHA_STORAGE_PREFIX + category, JSON.stringify(project.id));
+}
+
+export function getRerollsUsed(category: string): number {
+  try {
+    const raw = localStorage.getItem(GACHA_REROLLS_PREFIX + category);
+    return raw ? parseInt(raw, 10) : 0;
+  } catch { return 0; }
+}
+
+export function incrementRerolls(category: string): number {
+  const next = getRerollsUsed(category) + 1;
+  localStorage.setItem(GACHA_REROLLS_PREFIX + category, String(next));
+  return next;
 }

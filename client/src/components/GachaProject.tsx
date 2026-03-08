@@ -6,6 +6,9 @@ import {
   pullProject,
   getSavedProject,
   saveProject,
+  getRerollsUsed,
+  incrementRerolls,
+  MAX_REROLLS,
   PROJECTS_BY_CATEGORY,
   RARITY_CONFIG,
   type ProjectIdea,
@@ -52,7 +55,7 @@ function ExamplePreview({ html }: { html: string }) {
   );
 }
 
-function ProjectCard({ project, revealed }: { project: ProjectIdea; revealed: boolean }) {
+function ProjectCard({ project, revealed, isLocked }: { project: ProjectIdea; revealed: boolean; isLocked: boolean }) {
   const { lang } = useI18n();
   const [activeTab, setActiveTab] = useState<'requirements' | 'example'>('requirements');
   const [open, setOpen] = useState(false);
@@ -174,16 +177,18 @@ function ProjectCard({ project, revealed }: { project: ProjectIdea; revealed: bo
         </AnimatePresence>
       </div>
 
-      {/* Locked footer */}
-      <div
-        className="px-6 py-3 border-t flex items-center gap-2"
-        style={{ borderColor: `${cfg.color}33`, backgroundColor: `${cfg.color}11` }}
-      >
-        <Lock className="w-3.5 h-3.5 shrink-0" style={{ color: cfg.color }} />
-        <span className="text-xs font-medium" style={{ color: cfg.color }}>
-          {lang === 'id' ? 'Proyekmu sudah terkunci — tidak ada reroll!' : 'Your project is locked — no rerolls!'}
-        </span>
-      </div>
+      {/* Locked footer — only shown when locked */}
+      {isLocked && (
+        <div
+          className="px-6 py-3 border-t flex items-center gap-2"
+          style={{ borderColor: `${cfg.color}33`, backgroundColor: `${cfg.color}11` }}
+        >
+          <Lock className="w-3.5 h-3.5 shrink-0" style={{ color: cfg.color }} />
+          <span className="text-xs font-medium" style={{ color: cfg.color }}>
+            {lang === 'id' ? 'Proyek terkunci — ini proyek akhirmu!' : 'Project locked — this is your final project!'}
+          </span>
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -223,16 +228,25 @@ export function GachaProject({ category }: { category: 'HTML' | 'CSS' | 'JavaScr
   const { lang } = useI18n();
   const [phase, setPhase] = useState<'idle' | 'pulling' | 'revealed'>('idle');
   const [assignedProject, setAssignedProject] = useState<ProjectIdea | null>(null);
+  const [rerollsUsed, setRerollsUsed] = useState(0);
 
   useEffect(() => {
     const saved = getSavedProject(category);
     if (saved) {
       setAssignedProject(saved);
       setPhase('revealed');
+      setRerollsUsed(getRerollsUsed(category));
     }
   }, [category]);
 
-  const handlePull = () => {
+  const rerollsRemaining = MAX_REROLLS - rerollsUsed;
+  const isLocked = rerollsUsed >= MAX_REROLLS;
+
+  const doPull = (isReroll: boolean) => {
+    if (isReroll) {
+      const used = incrementRerolls(category);
+      setRerollsUsed(used);
+    }
     setPhase('pulling');
     setTimeout(() => {
       const result = pullProject(category);
@@ -241,6 +255,9 @@ export function GachaProject({ category }: { category: 'HTML' | 'CSS' | 'JavaScr
       setPhase('revealed');
     }, 1800);
   };
+
+  const handlePull = () => doPull(false);
+  const handleReroll = () => doPull(true);
 
   return (
     <div className="space-y-6" data-testid="gacha-section">
@@ -274,7 +291,7 @@ export function GachaProject({ category }: { category: 'HTML' | 'CSS' | 'JavaScr
                   : "You've finished all lessons. Time to build something real!"}
               </p>
               <p className="text-xs text-muted-foreground/60">
-                {lang === 'id' ? '1x pull · Tidak ada reroll' : '1x pull · No rerolls'}
+                {lang === 'id' ? `1x pull · ${MAX_REROLLS}x reroll tersedia` : `1x pull · ${MAX_REROLLS}x rerolls available`}
               </p>
             </div>
             <button
@@ -317,7 +334,28 @@ export function GachaProject({ category }: { category: 'HTML' | 'CSS' | 'JavaScr
             transition={{ duration: 0.3 }}
             className="space-y-8"
           >
-            <ProjectCard project={assignedProject} revealed={true} />
+            <ProjectCard project={assignedProject} revealed={true} isLocked={isLocked} />
+
+            {/* Reroll section */}
+            {!isLocked ? (
+              <div className="flex flex-col items-center gap-3 py-2">
+                <p className="text-xs text-muted-foreground text-center">
+                  {lang === 'id'
+                    ? `Tidak suka proyeknya? Kamu masih punya ${rerollsRemaining}x reroll tersisa.`
+                    : `Don't like this project? You have ${rerollsRemaining} reroll${rerollsRemaining !== 1 ? 's' : ''} left.`}
+                </p>
+                <button
+                  onClick={handleReroll}
+                  data-testid="button-reroll-project"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-border bg-secondary text-secondary-foreground hover:bg-accent transition-all duration-200"
+                >
+                  <Dices className="w-4 h-4" />
+                  {lang === 'id'
+                    ? `Reroll (${rerollsRemaining} tersisa)`
+                    : `Reroll (${rerollsRemaining} left)`}
+                </button>
+              </div>
+            ) : null}
 
             {/* Workspace section */}
             <div>
