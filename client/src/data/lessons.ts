@@ -1007,56 +1007,6 @@ export const LESSONS: Lesson[] = [
     ]
   },
 
-  // ─── CSS 7 ────────────────────────────────────────────────────────────────
-  {
-    id: 'css-transitions',
-    topicId: 'css_7',
-    category: 'CSS',
-    module: { number: 9, title: { en: 'Animations', id: 'Animasi' } },
-    title: { en: 'Transitions & Animations', id: 'Transisi & Animasi' },
-    description: {
-      en: 'Bring your UI to life with smooth CSS transitions and keyframe animations.',
-      id: 'Hidupkan UI Anda dengan transisi CSS yang halus dan animasi keyframe.'
-    },
-    blocks: [
-      { id: 'h1', type: 'heading', level: 2, content: { en: 'Motion & Feedback', id: 'Gerakan & Umpan Balik' } },
-      {
-        id: 't1', type: 'text',
-        content: {
-          en: 'CSS transitions animate property changes smoothly. The transition property specifies: what to animate, how long, and the easing curve. CSS animations go further — using @keyframes you can define multi-step sequences that play automatically or on a loop.',
-          id: 'Transisi CSS menganimasi perubahan properti dengan halus. Properti transition menentukan: apa yang dianimasikan, berapa lama, dan kurva easing. Animasi CSS lebih lanjut — menggunakan @keyframes Anda dapat mendefinisikan urutan multi-langkah yang diputar secara otomatis atau dalam loop.'
-        }
-      },
-      {
-        id: 'c1', type: 'callout', variant: 'best-practice',
-        content: {
-          en: 'Animate only transform and opacity for maximum performance. These properties are GPU-accelerated. Avoid animating width, height, or margin as they trigger layout recalculations.',
-          id: 'Animasikan hanya transform dan opacity untuk performa maksimum. Properti ini diakselerasi GPU. Hindari menganimasikan width, height, atau margin karena memicu perhitungan ulang tata letak.'
-        }
-      },
-      {
-        id: 'e1', type: 'editor', language: 'css',
-        initialCode: '.btn {\n  background: #264de4;\n  color: white;\n  border: none;\n  padding: 12px 28px;\n  border-radius: 6px;\n  font-size: 16px;\n  cursor: pointer;\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.btn:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 6px 20px rgba(38, 77, 228, 0.4);\n}\n\n.btn:active {\n  transform: translateY(0);\n}\n\n@keyframes pulse {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n}\n\n.badge {\n  display: inline-block;\n  background: #e44d26;\n  color: white;\n  padding: 4px 12px;\n  border-radius: 20px;\n  margin-left: 12px;\n  animation: pulse 2s ease-in-out infinite;\n}',
-        previewTemplate: '<div style="padding:24px; font-family:sans-serif;"><button class="btn">Hover Me!</button><span class="badge">New</span></div>'
-      },
-      {
-        id: 'q1', type: 'quiz',
-        question: { en: 'Which CSS rule defines the steps of a CSS animation?', id: 'Aturan CSS mana yang mendefinisikan langkah-langkah animasi CSS?' },
-        options: [
-          { en: '@animation', id: '@animation' },
-          { en: '@transition', id: '@transition' },
-          { en: '@keyframes', id: '@keyframes' },
-          { en: '@steps', id: '@steps' }
-        ],
-        correctAnswer: 2,
-        explanation: {
-          en: '@keyframes defines the animation sequence. You then apply it with the animation property on an element.',
-          id: '@keyframes mendefinisikan urutan animasi. Anda kemudian menerapkannya dengan properti animation pada sebuah elemen.'
-        }
-      }
-    ]
-  },
-
   // ─── CSS 8 ────────────────────────────────────────────────────────────────
   {
     id: 'css-responsive',
