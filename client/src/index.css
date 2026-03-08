@@ -48,49 +48,49 @@
   --chart-5: 270 60% 55%;
 }
 
-/* ─── DARK THEME (ChatGPT-style) ──────────────────────────────────────── */
+/* ─── DARK THEME (Claude-style warm dark) ─────────────────────────────── */
 [data-theme="slate"] {
-  --button-outline: rgba(255,255,255, .08);
+  --button-outline: rgba(255,255,255, .07);
   --badge-outline: rgba(255,255,255, .04);
   --opaque-button-border-intensity: 8;
   --elevate-1: rgba(255,255,255, .03);
   --elevate-2: rgba(255,255,255, .06);
 
-  --background: 0 0% 13%;
-  --foreground: 0 0% 93%;
-  --border: 0 0% 22%;
-  --card: 0 0% 18%;
-  --card-foreground: 0 0% 93%;
-  --card-border: 0 0% 22%;
-  --sidebar: 0 0% 9%;
-  --sidebar-foreground: 0 0% 93%;
-  --sidebar-border: 0 0% 19%;
-  --sidebar-primary: 0 0% 93%;
-  --sidebar-primary-foreground: 0 0% 13%;
-  --sidebar-accent: 0 0% 20%;
-  --sidebar-accent-foreground: 0 0% 93%;
-  --sidebar-ring: 0 0% 45%;
-  --popover: 0 0% 18%;
-  --popover-foreground: 0 0% 93%;
-  --popover-border: 0 0% 22%;
-  --primary: 0 0% 93%;
-  --primary-foreground: 0 0% 13%;
-  --secondary: 0 0% 20%;
-  --secondary-foreground: 0 0% 93%;
-  --muted: 0 0% 21%;
-  --muted-foreground: 240 5% 58%;
-  --accent: 0 0% 22%;
-  --accent-foreground: 0 0% 93%;
+  --background: 30 8% 11%;
+  --foreground: 38 18% 88%;
+  --border: 32 8% 21%;
+  --card: 32 7% 15%;
+  --card-foreground: 38 18% 88%;
+  --card-border: 32 8% 21%;
+  --sidebar: 30 9% 7%;
+  --sidebar-foreground: 38 18% 88%;
+  --sidebar-border: 32 8% 18%;
+  --sidebar-primary: 22 72% 58%;
+  --sidebar-primary-foreground: 30 8% 11%;
+  --sidebar-accent: 32 7% 17%;
+  --sidebar-accent-foreground: 38 18% 88%;
+  --sidebar-ring: 22 72% 58%;
+  --popover: 32 7% 15%;
+  --popover-foreground: 38 18% 88%;
+  --popover-border: 32 8% 21%;
+  --primary: 22 72% 58%;
+  --primary-foreground: 30 8% 11%;
+  --secondary: 32 7% 17%;
+  --secondary-foreground: 38 18% 88%;
+  --muted: 32 6% 18%;
+  --muted-foreground: 35 7% 57%;
+  --accent: 32 7% 18%;
+  --accent-foreground: 38 18% 88%;
   --destructive: 0 72% 58%;
   --destructive-foreground: 0 0% 100%;
-  --input: 0 0% 22%;
-  --ring: 0 0% 65%;
+  --input: 32 7% 19%;
+  --ring: 22 72% 58%;
 
-  --chart-1: 14 81% 62%;
-  --chart-2: 226 72% 68%;
-  --chart-3: 43 93% 58%;
-  --chart-4: 165 57% 48%;
-  --chart-5: 270 60% 68%;
+  --chart-1: 22 72% 58%;
+  --chart-2: 226 65% 65%;
+  --chart-3: 43 90% 55%;
+  --chart-4: 165 55% 45%;
+  --chart-5: 270 55% 65%;
 }
 
 /* ─── SHARED ──────────────────────────────────────────────────────────── */
