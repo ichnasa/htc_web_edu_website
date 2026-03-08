@@ -9,7 +9,8 @@ import CodeMirror from '@uiw/react-codemirror';
 import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
 import { javascript } from '@codemirror/lang-javascript';
-import { githubLight, githubDark } from '@uiw/codemirror-theme-github';
+import { githubLight } from '@uiw/codemirror-theme-github';
+import { claudeDarkTheme } from '@/lib/editor-theme';
 import { useTheme } from '@/lib/theme';
 
 const langExtensions = {
@@ -125,7 +126,7 @@ export function ChallengeRenderer({ block }: { block: ChallengeBlock }) {
                   <CodeMirror
                     value={block.solutionCode}
                     height="auto"
-                    theme={theme === 'slate' ? githubDark : githubLight}
+                    theme={theme === 'slate' ? claudeDarkTheme : githubLight}
                     extensions={langExtensions[block.language]}
                     readOnly={true}
                     basicSetup={{

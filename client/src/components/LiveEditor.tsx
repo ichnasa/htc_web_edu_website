@@ -4,6 +4,8 @@ import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
 import { javascript } from '@codemirror/lang-javascript';
 import { githubLight } from '@uiw/codemirror-theme-github';
+import { claudeDarkTheme } from '@/lib/editor-theme';
+import { useTheme } from '@/lib/theme';
 import {
   Play, Copy, Check, RotateCcw, Maximize2, Minimize2,
   ChevronUp, ChevronDown, Minus, Plus, Terminal, Eye,
@@ -61,6 +63,8 @@ function buildSrcDoc(block: EditorBlock, code: string): string {
 
 export function LiveEditor({ block }: { block: EditorBlock }) {
   const { lang } = useI18n();
+  const { theme } = useTheme();
+  const editorTheme = theme === 'slate' ? claudeDarkTheme : githubLight;
   const [code, setCode] = useState(block.initialCode);
   const [copied, setCopied] = useState(false);
   const [srcDoc, setSrcDoc] = useState('');
@@ -149,11 +153,11 @@ export function LiveEditor({ block }: { block: EditorBlock }) {
   const consoleBadge = consoleLines.filter(l => l.level === 'error').length;
 
   const editorPane = (
-    <div className="relative overflow-hidden bg-[#f6f8fa]" style={{ height: editorHeight }}>
+    <div className="relative overflow-hidden bg-[#f6f8fa] dark:bg-[#1c1a17]" style={{ height: editorHeight }}>
       <CodeMirror
         value={code}
         height={`${editorHeight}px`}
-        theme={githubLight}
+        theme={editorTheme}
         extensions={langExtensions[block.language]}
         onChange={(value) => setCode(value)}
         style={{ fontSize }}
@@ -378,7 +382,7 @@ export function LiveEditor({ block }: { block: EditorBlock }) {
     >
       {header(isFullscreen)}
       <div className={`grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border ${isFullscreen ? 'flex-1 overflow-hidden' : ''}`}>
-        <div className={isFullscreen ? 'h-full overflow-auto bg-[#f6f8fa]' : ''}>
+        <div className={isFullscreen ? 'h-full overflow-auto bg-[#f6f8fa] dark:bg-[#1c1a17]' : ''}>
           {editorPane}
         </div>
         <div className={isFullscreen ? 'h-full overflow-hidden' : ''}>
@@ -401,11 +405,11 @@ export function LiveEditor({ block }: { block: EditorBlock }) {
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border overflow-hidden">
               <div className="flex flex-col overflow-hidden">
                 {header(true)}
-                <div className="flex-1 overflow-auto bg-[#f6f8fa]">
+                <div className="flex-1 overflow-auto bg-[#f6f8fa] dark:bg-[#1c1a17]">
                   <CodeMirror
                     value={code}
                     height="100%"
-                    theme={githubLight}
+                    theme={editorTheme}
                     extensions={langExtensions[block.language]}
                     onChange={(value) => setCode(value)}
                     style={{ fontSize, height: '100%' }}
