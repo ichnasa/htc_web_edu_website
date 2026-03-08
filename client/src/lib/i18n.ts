@@ -33,7 +33,7 @@ export function t(text: BiText, lang: Lang): string {
 }
 
 export const UI = {
-  appName: { en: 'WebDevLearn', id: 'WebDevLearn' },
+  appName: { en: 'HTC Web', id: 'HTC Web' },
   yourProgress: { en: 'Your Progress', id: 'Progres Kamu' },
   startLearning: { en: 'Start Learning Now', id: 'Mulai Belajar Sekarang' },
   heroTitle: { en: 'Learn Web Development', id: 'Pelajari Pengembangan Web' },

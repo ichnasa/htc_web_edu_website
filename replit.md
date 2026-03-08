@@ -1,4 +1,4 @@
-# WebDevLearn
+# HTC Web
 
 A professional interactive educational platform for learning HTML, CSS, and JavaScript. Notion-inspired design with bilingual (English/Indonesian) support and gamified progression.
 

@@ -27,7 +27,7 @@ function Layout({ children }: { children: React.ReactNode }) {
           >
             <Menu className="w-6 h-6" />
           </button>
-          <span className="font-bold ml-2 text-foreground">WebDevLearn</span>
+          <span className="font-bold ml-2 text-foreground">HTC Web</span>
         </header>
         <main className="flex-1 p-4 sm:p-8 md:p-12 overflow-x-hidden">
           {children}

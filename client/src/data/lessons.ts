@@ -241,7 +241,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         id: 'e1', type: 'editor', language: 'html',
-        initialCode: '<!DOCTYPE html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8">\n    <title>My First Page</title>\n  </head>\n  <body>\n    <h1>Welcome to WebDevLearn!</h1>\n    <p>Every great website starts with this simple structure.</p>\n  </body>\n</html>'
+        initialCode: '<!DOCTYPE html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8">\n    <title>My First Page</title>\n  </head>\n  <body>\n    <h1>Welcome to HTC Web!</h1>\n    <p>Every great website starts with this simple structure.</p>\n  </body>\n</html>'
       },
       {
         id: 't2', type: 'text',
@@ -1144,7 +1144,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         id: 'e1', type: 'editor', language: 'javascript',
-        initialCode: 'const name = "WebDevLearn";\nlet score = 0;\nconst isActive = true;\nconst colors = ["red", "green", "blue"];\nconst user = { name: "Alice", age: 25 };\n\n// Template literals\nconst message = `Hello from ${name}!`;\n\n// typeof operator\nconsole.log(typeof name);    // "string"\nconsole.log(typeof score);   // "number"\nconsole.log(typeof isActive);// "boolean"\nconsole.log(typeof colors);  // "object"\n\n// Update let variable\nscore += 10;\nconsole.log(`Score: ${score}`);\nconsole.log(message);',
+        initialCode: 'const name = "HTC Web";\nlet score = 0;\nconst isActive = true;\nconst colors = ["red", "green", "blue"];\nconst user = { name: "Alice", age: 25 };\n\n// Template literals\nconst message = `Hello from ${name}!`;\n\n// typeof operator\nconsole.log(typeof name);    // "string"\nconsole.log(typeof score);   // "number"\nconsole.log(typeof isActive);// "boolean"\nconsole.log(typeof colors);  // "object"\n\n// Update let variable\nscore += 10;\nconsole.log(`Score: ${score}`);\nconsole.log(message);',
         previewTemplate: '<div id="output" style="font-family:monospace; padding:16px; background:#f7f6f3; border-radius:8px; white-space:pre-wrap;"></div>'
       },
       {

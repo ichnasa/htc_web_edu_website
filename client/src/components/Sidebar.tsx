@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Zap, ChevronRight, Check, X, Globe, ChevronDown, Palette } from 'lucide-react';
+import { ChevronRight, Check, X, Globe, ChevronDown, Palette } from 'lucide-react';
 import { LESSONS } from '@/data/lessons';
 import { useProgress } from '@/hooks/use-progress';
 import { useI18n, UI, t } from '@/lib/i18n';
@@ -58,9 +58,8 @@ export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
       `}>
         {/* Logo */}
         <div className="h-14 flex items-center justify-between px-4 border-b border-border/50">
-          <Link href="/" className="flex items-center gap-2 font-bold text-foreground" onClick={() => { if (window.innerWidth < 1024) onClose(); }}>
-            <Zap className="w-4 h-4 text-[#e44d26]" fill="currentColor" />
-            WebDevLearn
+          <Link href="/" className="flex items-center font-bold text-foreground" onClick={() => { if (window.innerWidth < 1024) onClose(); }}>
+            HTC Web
           </Link>
           <button onClick={onClose} className="lg:hidden p-1 text-muted-foreground rounded" data-testid="button-close-sidebar">
             <X className="w-4 h-4" />
